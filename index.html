@@ -108,8 +108,10 @@
   h1 .np { display: block; font-family: var(--font-body); color: var(--saffron); font-weight: 800; text-shadow: 2px 2px 0 #8a1f1f; font-size: .8em; margin-top: 6px; }
   h1 .en-sub { display: block; font-family: var(--font-heading); color: var(--saffron); text-shadow: 2px 2px 0 #8a1f1f; font-size: .6em; margin-top: 8px; }
   .hero-top { margin-bottom: 24px; }
+  .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+  .route { scroll-margin-top: 70px; }
   .heritage-link {
-    display: inline-block; margin-top: 12px; text-decoration: none; font-weight: 800; font-size: 17px;
+    display: inline-block; text-decoration: none; font-weight: 800; font-size: 17px;
     color: var(--indigo); background: var(--card); border: 2px solid var(--indigo); border-radius: 999px; padding: 7px 18px;
   }
   .heritage-link:hover { background: var(--indigo); color: #fff; }
@@ -246,12 +248,18 @@
   <div class="hero-top" data-only="en" lang="en">
     <p class="edition">Second edition</p>
     <h1>Galli Run 2026</h1>
-    <a class="heritage-link" href="heritage.html">🏛️ Explore the heritage on the route →</a>
+    <div class="hero-links">
+      <a class="heritage-link" href="#route-en">🗺️ See the route map ↓</a>
+      <a class="heritage-link" href="heritage.html">🏛️ Explore the heritage on the route →</a>
+    </div>
   </div>
   <div class="hero-top" data-only="ne" lang="ne" hidden>
     <p class="tagline-ne">सम्पदामा दौडनुहोस्, संस्कृतिको स्वाद लिनुहोस्, कलाको अनुभूति गर्नुहोस्, र सङ्गीतमा रमाउनुहोस्।</p>
     <h1>गल्ली दौड २०२६</h1>
-    <a class="heritage-link" href="heritage.html">🏛️ दौडमार्गका सम्पदाहरू हेर्नुहोस् →</a>
+    <div class="hero-links">
+      <a class="heritage-link" href="#route-ne">🗺️ दौडमार्गको नक्सा हेर्नुहोस् ↓</a>
+      <a class="heritage-link" href="heritage.html">🏛️ दौडमार्गका सम्पदाहरू हेर्नुहोस् →</a>
+    </div>
   </div>
   <div class="poster">
     <img src="galli-run-2026.webp" width="2000" height="1000" alt="Galli Run 2026 poster: Himalayan Running Club, approx. 8.5 km, Sunday 29 November 2026 at 3 PM, Chyasal Tole, Patan, Lalitpur">
