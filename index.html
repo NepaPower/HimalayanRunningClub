@@ -55,6 +55,16 @@
   }
   .closing-cta { display: inline-block; margin-left: 10px; background: #fff; color: #c8102e; border-radius: 999px; padding: 2px 12px; font-size: 15px; }
   .closing:hover .closing-cta { background: var(--saffron); color: #6a1d00; }
+  .closing.is-closed { background: var(--indigo); cursor: default; }
+  .last-call { display: flex; align-items: center; gap: 24px; background: var(--card); border: 2px solid #c8102e; border-radius: 14px; padding: 16px; margin: 0 0 28px; }
+  .last-call img { width: 300px; max-width: 45%; border-radius: 10px; }
+  .last-call p { margin: 0; font-size: 22px; color: #8a1020; }
+  .reg-closed { font-size: 20px; font-weight: 700; color: var(--indigo); margin: 0 0 24px; }
+  @media (max-width: 760px) {
+    .last-call { flex-direction: column; text-align: center; }
+    .last-call img { width: 100%; max-width: 420px; }
+    .last-call p { font-size: 19px; }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .closing-cta { animation: closing-pulse 1.8s ease-in-out infinite; }
     @keyframes closing-pulse { 50% { transform: scale(1.06); } }
@@ -198,9 +208,15 @@
 </head>
 <body>
 
-<a class="closing" href="https://docs.google.com/forms/d/e/1FAIpQLSdPWwAnvQ1sj2Uc_uJWBFY7emI85r5O5_gUUrW-jGQ59wdAfA/viewform" target="_blank" rel="noopener">
-  <span data-only="en">Registration Closing Soon !!! <span class="closing-cta">Register now →</span></span>
-  <span data-only="ne" lang="ne" hidden>दर्ता छिट्टै बन्द हुँदैछ !!! <span class="closing-cta">अहिले दर्ता गर्नुहोस् →</span></span>
+<a class="closing" id="closing" href="https://docs.google.com/forms/d/e/1FAIpQLSdPWwAnvQ1sj2Uc_uJWBFY7emI85r5O5_gUUrW-jGQ59wdAfA/viewform" target="_blank" rel="noopener">
+  <span data-only="en">
+    <span class="when-open">📣 Last Call to Join the Run! Registration closes Saturday, 28 Nov · 2:00 PM <span class="closing-cta">Register now →</span></span>
+    <span class="when-closed" hidden>Registration is now closed. See you at Galli Run on Sunday!</span>
+  </span>
+  <span data-only="ne" lang="ne" hidden>
+    <span class="when-open">📣 दौडमा सहभागी हुने अन्तिम मौका! दर्ता शनिबार, मङ्सिर १२ गते दिउँसो २:०० बजे बन्द हुन्छ <span class="closing-cta">अहिले दर्ता गर्नुहोस् →</span></span>
+    <span class="when-closed" hidden>दर्ता बन्द भइसकेको छ। आइतबार गल्ली दौडमा भेटौँ!</span>
+  </span>
 </a>
 
 <header class="top">
@@ -306,6 +322,11 @@
   <section id="tickets">
     <div class="wrap">
       <h2>Tickets</h2>
+      <div class="last-call when-open">
+        <img src="last-call.png" width="635" height="535" alt="Last Call to Join the Run. Registration closes Saturday, 28 Nov, 2:00 PM">
+        <p><b>Last call!</b> Registration closes <b>Saturday, 28 Nov at 2:00 PM</b>.</p>
+      </div>
+      <p class="reg-closed when-closed" hidden>Registration is now closed.</p>
       <div class="tickets">
         <div class="ticket best">
           <span class="badge">Full experience</span>
@@ -416,6 +437,11 @@
   <section>
     <div class="wrap">
       <h2>आफ्नो प्याकेज छान्नुहोस्</h2>
+      <div class="last-call when-open">
+        <img src="last-call.png" width="635" height="535" alt="Last Call to Join the Run. Registration closes Saturday, 28 Nov, 2:00 PM">
+        <p><b>अन्तिम मौका!</b> दर्ता <b>शनिबार, मङ्सिर १२ गते (२८ नोभेम्बर) दिउँसो २:०० बजे</b> बन्द हुन्छ।</p>
+      </div>
+      <p class="reg-closed when-closed" hidden>दर्ता बन्द भइसकेको छ।</p>
       <div class="tickets">
         <div class="ticket best">
           <span class="badge">पूर्ण प्याकेज</span>
@@ -510,6 +536,22 @@
         .format(now).split('-').map(Number);
       return Math.round((Date.UTC(2026, 10, 29) - Date.UTC(ymd[0], ymd[1] - 1, ymd[2])) / 86400000);
     }
+    // Registration deadline: Sat 28 Nov 2026, 2:00 PM Nepal time. After it, the page
+    // switches the last-call banner and box to "closed" (also live if the page is open at 2 PM).
+    var REG_CLOSES = new Date('2026-11-28T14:00:00+05:45');
+    function applyRegistrationState() {
+      if (new Date() < REG_CLOSES) return false;
+      document.querySelectorAll('.when-open').forEach(function (el) { el.hidden = true; });
+      document.querySelectorAll('.when-closed').forEach(function (el) { el.hidden = false; });
+      var banner = document.getElementById('closing');
+      banner.removeAttribute('href');
+      banner.classList.add('is-closed');
+      return true;
+    }
+    if (!applyRegistrationState()) {
+      setTimeout(applyRegistrationState, Math.min(REG_CLOSES - new Date() + 1000, 2147483647));
+    }
+
     var days = daysUntilRace(new Date());
     var en = document.querySelector('[data-countdown="en"]');
     var ne = document.querySelector('[data-countdown="ne"]');
