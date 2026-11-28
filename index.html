@@ -56,6 +56,7 @@
   .closing-cta { display: inline-block; margin-left: 10px; background: #fff; color: #c8102e; border-radius: 999px; padding: 2px 12px; font-size: 15px; }
   .closing:hover .closing-cta { background: var(--saffron); color: #6a1d00; }
   .closing.is-closed { background: var(--indigo); cursor: default; }
+  .btn.is-disabled, .cta .btn.is-disabled { background: #cfc8bd; color: #6b645b; box-shadow: none; cursor: not-allowed; pointer-events: none; transform: none; }
   .last-call { display: flex; align-items: center; gap: 24px; background: var(--card); border: 2px solid #c8102e; border-radius: 14px; padding: 16px; margin: 0 0 28px; }
   .last-call img { width: 300px; max-width: 45%; border-radius: 10px; }
   .last-call p { margin: 0; font-size: 22px; color: #8a1020; }
@@ -546,6 +547,22 @@
       var banner = document.getElementById('closing');
       banner.removeAttribute('href');
       banner.classList.add('is-closed');
+      // Disable every Register button: no link to the form, greyed out, "closed" label.
+      document.querySelectorAll('a.btn[href*="docs.google.com/forms"]').forEach(function (btn) {
+        btn.removeAttribute('href');
+        btn.removeAttribute('target');
+        btn.setAttribute('aria-disabled', 'true');
+        btn.classList.add('is-disabled');
+        var inHeader = !!btn.closest('.top');
+        var parts = btn.querySelectorAll('[data-only]');
+        if (parts.length) {
+          parts.forEach(function (p) {
+            p.textContent = p.getAttribute('data-only') === 'ne' ? 'दर्ता बन्द' : (inHeader ? 'Closed' : 'Registration closed');
+          });
+        } else {
+          btn.textContent = btn.closest('[lang="ne"]') ? 'दर्ता बन्द भइसक्यो' : 'Registration closed';
+        }
+      });
       return true;
     }
     if (!applyRegistrationState()) {
