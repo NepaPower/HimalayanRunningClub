@@ -434,3 +434,16 @@
   .trg-band { scroll-margin-top: 16px; }
   .trg-band { scroll-margin-top: 92px; }
   @media (max-width: 760px) { .trg-band { scroll-margin-top: 70px; } }
+
+  /* Lightbox: "Build my free plan" button drawn on the slide's footer row */
+  .lb-frame { position: relative; max-width: min(100%, 900px); }
+  .lb-frame .lb-img { max-width: 100%; display: block; }
+  .lb-cta {
+    position: absolute; left: 50%; bottom: 4.3%; transform: translate(-50%, 50%);
+    background: #2f5d34; color: #fff; text-decoration: none; font-weight: 800; white-space: nowrap;
+    font-size: 16px; padding: .55em 1.2em; border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(22, 36, 31, .25);
+  }
+  .lb-cta:hover, .lb-cta:focus-visible { background: #3c7342; outline: none; }
+  .lb-cta[hidden] { display: none; }
+  .lb-cta { padding: .42em 1.1em; }

@@ -6,8 +6,8 @@
   if (!links.length) return;
 
   var T = {
-    en: { close: 'Close', prev: 'Previous', next: 'Next' },
-    ne: { close: 'बन्द गर्नुहोस्', prev: 'अघिल्लो', next: 'अर्को' }
+    en: { close: 'Close', prev: 'Previous', next: 'Next', cta: 'Build my free plan →' },
+    ne: { close: 'बन्द गर्नुहोस्', prev: 'अघिल्लो', next: 'अर्को', cta: 'निःशुल्क योजना बनाउनुहोस् →' }
   };
   function t(key) { return (T[document.documentElement.lang] || T.en)[key]; }
 
@@ -19,11 +19,12 @@
   box.innerHTML =
     '<button type="button" class="lb-close">✕</button>' +
     '<button type="button" class="lb-prev">‹</button>' +
-    '<figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-count"></figcaption></figure>' +
+    '<figure class="lb-fig"><div class="lb-frame"><img class="lb-img" alt="">' +
+    '<a class="lb-cta" target="_blank" rel="noopener" hidden></a></div><figcaption class="lb-count"></figcaption></figure>' +
     '<button type="button" class="lb-next">›</button>';
   document.body.appendChild(box);
 
-  var img = box.querySelector('.lb-img'), count = box.querySelector('.lb-count');
+  var img = box.querySelector('.lb-img'), count = box.querySelector('.lb-count'), cta = box.querySelector('.lb-cta');
   var btnClose = box.querySelector('.lb-close'), btnPrev = box.querySelector('.lb-prev'), btnNext = box.querySelector('.lb-next');
   var group = [], index = 0, opener = null;
 
@@ -33,6 +34,11 @@
     img.src = a.getAttribute('href');
     img.alt = thumb ? thumb.alt : '';
     count.textContent = (index + 1) + ' / ' + group.length;
+    // Optional call-to-action button drawn on the slide (links with data-cta-href).
+    var href = a.getAttribute('data-cta-href');
+    cta.hidden = !href;
+    if (href) { cta.href = href; cta.textContent = t('cta'); }
+    sizeCta();
     var many = group.length > 1;
     btnPrev.hidden = btnNext.hidden = !many;
     // Warm the neighbours so swiping feels instant.
@@ -41,6 +47,15 @@
       if (n) { var p = new Image(); p.src = n.getAttribute('href'); }
     });
   }
+
+  // Scale the on-slide button with the slide's displayed width.
+  function sizeCta() {
+    if (cta.hidden) return;
+    var w = img.clientWidth || 0;
+    if (w) cta.style.fontSize = Math.max(12, Math.min(19, w * 0.029)) + 'px';
+  }
+  img.addEventListener('load', sizeCta);
+  window.addEventListener('resize', sizeCta);
 
   function open(a) {
     var name = a.getAttribute('data-lightbox');
@@ -81,7 +96,7 @@
     else if (e.key === 'ArrowLeft') show(index - 1);
     else if (e.key === 'ArrowRight') show(index + 1);
     else if (e.key === 'Tab') { // keep focus inside the lightbox
-      var f = [btnClose, btnPrev, btnNext].filter(function (b) { return !b.hidden; });
+      var f = [btnClose, cta, btnPrev, btnNext].filter(function (b) { return !b.hidden; });
       var i = f.indexOf(document.activeElement);
       e.preventDefault();
       f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
