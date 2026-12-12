@@ -281,3 +281,9 @@
   @media (max-width: 860px) {
     .counter-tiles { margin: 0 auto; }
   }
+
+  /* Home: bigger, clearer info boxes */
+  .race-hero .fact { padding: 18px 20px; gap: 16px; align-items: center; }
+  .race-hero .fact svg { width: 32px; height: 32px; margin-top: 0; }
+  .race-hero .fact b { font-size: clamp(20px, 2.2vw, 23px); line-height: 1.25; color: var(--indigo); }
+  .race-hero .fact > div > span { display: block; margin-top: 2px; font-size: 18px; color: var(--ink); }
