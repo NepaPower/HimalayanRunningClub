@@ -327,3 +327,21 @@
   /* Runners Guru promo as a full-width band, same width as the red "Wear your Dhaka Topi" band */
   .trg-band { background: #1b2820; padding: 26px 0; }
   .trg-band .trg-card { background: none; box-shadow: none; border-radius: 0; padding: 0; }
+
+  /* Fold-out Runners Guru slides inside the green band */
+  .trg-more { margin-top: 16px; }
+  .trg-more summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    color: #bfe3ab; font-weight: 800; font-size: 16px;
+    border: 1.5px solid #4f6b52; border-radius: 999px; padding: 7px 16px;
+  }
+  .trg-more summary::-webkit-details-marker { display: none; }
+  .trg-more summary::after { content: "▾"; transition: transform .2s ease; }
+  .trg-more[open] summary::after { transform: rotate(180deg); }
+  .trg-more summary:hover { background: rgba(191, 227, 171, .1); }
+  .trg-slides { display: grid; grid-auto-flow: column; grid-auto-columns: 250px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 16px; padding-bottom: 8px; }
+  .trg-slides a { scroll-snap-align: start; display: block; border-radius: 12px; overflow: hidden; border: 1px solid #34483a; }
+  .trg-slides img { width: 100%; height: auto; display: block; transition: transform .2s ease; }
+  .trg-slides a:hover img { transform: scale(1.02); }
+  .trg-hint { margin: 8px 0 0; font-size: 14px; color: #9db39a; }
+  @media (max-width: 760px) { .trg-slides { grid-auto-columns: 72%; } }
