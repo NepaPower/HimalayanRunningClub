@@ -267,3 +267,17 @@
     .reg-soon { text-align: left; }
     .photo-strip { grid-auto-columns: 78%; }
   }
+
+  /* Big live countdown counter */
+  .counter { margin: 6px 0 20px; }
+  .counter-title { margin: 0 0 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; color: var(--muted); }
+  .counter-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 460px; }
+  .counter .tile { background: var(--indigo); color: #fff; border-radius: 14px; padding: 12px 6px 10px; text-align: center; box-shadow: 0 6px 16px rgba(35, 35, 143, .25); }
+  .counter .tile b { display: block; font-size: clamp(30px, 4.4vw, 44px); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .counter .tile > span { display: block; margin-top: 6px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #c9c9ff; }
+  .counter .tile:first-child { background: #c8102e; box-shadow: 0 6px 16px rgba(200, 16, 46, .3); }
+  .counter .tile:first-child > span { color: #ffd2d8; }
+  .counter-today { margin: 0; font-size: clamp(26px, 3.6vw, 36px); font-weight: 800; color: #c8102e; }
+  @media (max-width: 860px) {
+    .counter-tiles { margin: 0 auto; }
+  }

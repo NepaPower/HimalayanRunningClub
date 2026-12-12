@@ -56,14 +56,23 @@
       <p class="kicker">Celebrating National Dhaka Topi Day</p>
       <h1>2nd National Topi Day Run 2027</h1>
       <p class="motto">Our Topi, Our Unity!</p>
-      <p class="countdown" data-countdown="en"></p>
     </div>
     <!-- Nepali -->
     <div data-only="ne" lang="ne" hidden>
       <p class="kicker">राष्ट्रिय ढाका टोपी दिवसको उपलक्ष्यमा</p>
       <h1>दोस्रो राष्ट्रिय टोपी दिवस दौड २०८३</h1>
       <p class="motto">हाम्रो टोपी, हाम्रो एकता!</p>
-      <p class="countdown" data-countdown="ne"></p>
+    </div>
+
+    <div class="counter" id="counter" role="timer" aria-live="off">
+      <p class="counter-title"><span data-only="en">Countdown to race day</span><span data-only="ne" lang="ne" hidden>दौडको दिनसम्म बाँकी समय</span></p>
+      <div class="counter-tiles">
+        <div class="tile"><b data-unit="d">--</b><span><span data-only="en">Days</span><span data-only="ne" lang="ne" hidden>दिन</span></span></div>
+        <div class="tile"><b data-unit="h">--</b><span><span data-only="en">Hours</span><span data-only="ne" lang="ne" hidden>घण्टा</span></span></div>
+        <div class="tile"><b data-unit="m">--</b><span><span data-only="en">Minutes</span><span data-only="ne" lang="ne" hidden>मिनेट</span></span></div>
+        <div class="tile"><b data-unit="s">--</b><span><span data-only="en">Seconds</span><span data-only="ne" lang="ne" hidden>सेकेन्ड</span></span></div>
+      </div>
+      <p class="counter-today" hidden><span data-only="en">Race day — today! 🎉</span><span data-only="ne" lang="ne" hidden>दौड आज! 🎉</span></p>
     </div>
 
     <div class="facts">
@@ -170,18 +179,35 @@
 </footer>
 
 <script>
-  // "N days to go", counted in whole calendar days in Nepal time (drops at midnight in Kathmandu).
+  // Live countdown to the start of race day, midnight in Nepal (2 Jan 2027 00:00 NPT).
+  // Change RACE_START to the actual start time once it is announced.
+  // On race day it shows "Race day — today!"; afterwards the counter hides.
   (function () {
-    var RACE = Date.UTC(2027, 0, 2);
-    var ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu', year: 'numeric', month: '2-digit', day: '2-digit' })
-      .format(new Date()).split('-').map(Number);
-    var days = Math.round((RACE - Date.UTC(ymd[0], ymd[1] - 1, ymd[2])) / 86400000);
-    var ne = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '०१२३४५६७८९'[d]; }); };
-    var en = document.querySelector('[data-countdown="en"]'), np = document.querySelector('[data-countdown="ne"]');
-    if (days > 1) { en.textContent = days + ' days to go'; np.textContent = 'दौडमा ' + ne(days) + ' दिन बाँकी'; }
-    else if (days === 1) { en.textContent = 'Tomorrow!'; np.textContent = 'दौड भोलि!'; }
-    else if (days === 0) { en.textContent = 'Race day — today!'; np.textContent = 'दौड आज!'; }
-    else { en.hidden = np.hidden = true; }
+    var RACE_START = new Date('2027-01-02T00:00:00+05:45').getTime();
+    var RACE_END = new Date('2027-01-03T00:00:00+05:45').getTime();
+    var box = document.getElementById('counter');
+    var tiles = box.querySelector('.counter-tiles'), title = box.querySelector('.counter-title'), today = box.querySelector('.counter-today');
+    var cells = {}; box.querySelectorAll('[data-unit]').forEach(function (el) { cells[el.getAttribute('data-unit')] = el; });
+    function digits(n, pad) {
+      var s = pad ? String(n).padStart(2, '0') : String(n);
+      return document.documentElement.lang === 'ne' ? s.replace(/[0-9]/g, function (d) { return '०१२३४५६७८९'[d]; }) : s;
+    }
+    function tick() {
+      var now = Date.now();
+      if (now >= RACE_END) { box.hidden = true; return false; }
+      if (now >= RACE_START) { tiles.hidden = title.hidden = true; today.hidden = false; return false; }
+      var t = Math.floor((RACE_START - now) / 1000);
+      cells.d.textContent = digits(Math.floor(t / 86400));
+      cells.h.textContent = digits(Math.floor(t % 86400 / 3600), true);
+      cells.m.textContent = digits(Math.floor(t % 3600 / 60), true);
+      cells.s.textContent = digits(t % 60, true);
+      return true;
+    }
+    if (tick()) {
+      var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000);
+      // Re-draw straight away when the language changes, so the digits switch script too.
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(tick, 0); }); });
+    }
   })();
 </script>
 <script src="assets/lang.js"></script>
