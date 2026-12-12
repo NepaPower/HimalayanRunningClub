@@ -296,3 +296,9 @@
   .race-hero .fact > div > span span { font-size: clamp(18px, 2vw, 20px); font-weight: 600; color: #1d1a17; }
   .race-hero .fact > div > span a { font-weight: 700; color: var(--indigo); }
   .race-hero .fact svg { width: 34px; height: 34px; }
+
+  /* Counter, softer look: tinted tiles with coloured numbers instead of solid blocks */
+  .counter .tile { background: #eef0fb; color: var(--indigo); border: 1px solid #d9dcf3; box-shadow: none; }
+  .counter .tile > span { color: #5b5f8f; }
+  .counter .tile:first-child { background: #fdeef0; color: #c8102e; border-color: #f6d3d9; box-shadow: none; }
+  .counter .tile:first-child > span { color: #a35060; }
