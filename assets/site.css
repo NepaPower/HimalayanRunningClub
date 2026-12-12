@@ -410,3 +410,17 @@
   .trg-band .trg-slides a { border-color: #d5e0cf; box-shadow: 0 4px 14px rgba(22, 36, 31, .06); }
   .trg-band .trg-hint { color: #5d6b5f; }
   .trg-band .trg-slides { scrollbar-color: #a9c4a1 transparent; }
+
+  /* Home hero: small centred label across both columns; poster top lines up with the title */
+  .race-hero { align-items: start; row-gap: 18px; padding-top: 26px; }
+  .race-kicker { grid-column: 1 / -1; margin: 0; text-align: center; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sunset); font-size: 13px; }
+  .race-kicker::before, .race-kicker::after { content: ""; display: inline-block; width: 36px; height: 1.5px; background: currentColor; vertical-align: middle; margin: 0 12px; opacity: .6; }
+  .race-hero h1 { margin-top: 0; }
+  @media (max-width: 860px) {
+    .race-hero { row-gap: 16px; padding-top: 20px; }
+    .race-kicker { font-size: 12px; letter-spacing: .1em; }
+    .race-kicker::before, .race-kicker::after { width: 18px; margin: 0 8px; }
+  }
+  /* Nepali label: Devanagari reads better larger and without wide letter spacing */
+  .race-kicker span[lang="ne"] { font-size: 16px; letter-spacing: .02em; font-weight: 700; }
+  @media (max-width: 860px) { .race-kicker span[lang="ne"] { font-size: 15px; } }
