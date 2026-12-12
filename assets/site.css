@@ -374,3 +374,39 @@
     .lb-prev { left: calc(50% - 64px); }
     .lb-next { right: calc(50% - 64px); }
   }
+
+  /* "Train free" link to The Runners Guru, at the right end of the tab row */
+  .tabs .wrap { align-items: center; }
+  .tabs a.tab-trg {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+    background: #1b2820; color: #bfe3ab; border: 0; border-radius: 999px;
+    padding: 6px 14px 6px 6px; font-size: 15px; font-weight: 800;
+  }
+  .tabs a.tab-trg:hover { background: #2a3d2f; color: #d4ecc6; }
+  .tabs a.tab-trg img { width: 24px; height: 24px; border-radius: 6px; }
+  .tab-trg .short { display: none; }
+  @media (max-width: 640px) {
+    .tab-trg .long { display: none; }
+    .tab-trg .short { display: inline; }
+    .tabs a.tab-trg { font-size: 14px; padding: 5px 11px 5px 5px; gap: 6px; }
+    .tabs a.tab-trg img { width: 20px; height: 20px; }
+  }
+  @media (max-width: 420px) {
+    .tabs .wrap { gap: 2px; }
+    .tabs a { padding: 9px 7px; font-size: 15px; }
+    .tabs a.tab-trg { font-size: 13px; padding: 5px 10px 5px 5px; }
+  }
+
+  /* Runners Guru band: softer light sage version, to sit calmly in the page */
+  .trg-band { background: #eef3ea; border-top: 1px solid #dbe6d4; border-bottom: 1px solid #dbe6d4; }
+  .trg-band .trg-card { color: #16241f; }
+  .trg-band .trg-from { color: #3f7a37; }
+  .trg-band .trg-head { color: #16241f; }
+  .trg-band .trg-text { color: #3d4a40; }
+  .trg-band .trg-btn { background: #2f5d34; color: #fff; }
+  .trg-band .trg-card:hover .trg-btn { background: #3c7342; }
+  .trg-band .trg-more summary { color: #2f5d34; border-color: #a9c4a1; }
+  .trg-band .trg-more summary:hover { background: rgba(47, 93, 52, .07); }
+  .trg-band .trg-slides a { border-color: #d5e0cf; box-shadow: 0 4px 14px rgba(22, 36, 31, .06); }
+  .trg-band .trg-hint { color: #5d6b5f; }
+  .trg-band .trg-slides { scrollbar-color: #a9c4a1 transparent; }
