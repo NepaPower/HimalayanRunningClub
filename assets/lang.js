@@ -36,8 +36,9 @@
   if (location.hash.length > 1) {
     var target = document.getElementById(location.hash.slice(1));
     if (target && target.offsetParent) {
-      target.scrollIntoView();
-      window.addEventListener('load', function () { target.scrollIntoView(); });
+      // Jump instantly on page load (smooth scrolling here can be skipped or interrupted by late-loading images).
+      target.scrollIntoView({ behavior: 'instant' });
+      window.addEventListener('load', function () { target.scrollIntoView({ behavior: 'instant' }); });
     }
   }
 })();
