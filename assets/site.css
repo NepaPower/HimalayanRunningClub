@@ -1,0 +1,269 @@
+  :root {
+    --saffron: #f5a623;
+    --sunset: #e8611c;
+    --gold: #9a6b12;
+    --indigo: #23238f;
+    --ink: #1d1a17;
+    --muted: #5d554b;
+    --paper: #fffaf1;
+    --card: #ffffff;
+    --line: #eedfc4;
+    --font-heading: "Libre Baskerville", Georgia, serif;
+    --font-body: "Mukta", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  a { color: var(--indigo); }
+  img { max-width: 100%; height: auto; display: block; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  /* Devanagari: Libre Baskerville has no Nepali glyphs, so Nepali headings use Mukta */
+  [lang="ne"] h1, [lang="ne"] h2, [lang="ne"] .brand, [lang="ne"] .price { font-family: var(--font-body); font-weight: 800; }
+
+  /* "Registration closing soon" banner */
+  .closing {
+    display: block; text-align: center; text-decoration: none;
+    background: #c8102e; color: #fff;
+    font-weight: 800; font-size: 18px; letter-spacing: .02em;
+    padding: 10px 16px; line-height: 1.35;
+  }
+  .closing-cta { display: inline-block; margin-left: 10px; background: #fff; color: #c8102e; border-radius: 999px; padding: 2px 12px; font-size: 15px; }
+  .closing:hover .closing-cta { background: var(--saffron); color: #6a1d00; }
+  .closing.is-closed { background: var(--indigo); cursor: default; }
+  .btn.is-disabled, .cta .btn.is-disabled { background: #cfc8bd; color: #6b645b; box-shadow: none; cursor: not-allowed; pointer-events: none; transform: none; }
+  .last-call { display: flex; align-items: center; gap: 24px; background: var(--card); border: 2px solid #c8102e; border-radius: 14px; padding: 16px; margin: 0 0 28px; }
+  .last-call img { width: 300px; max-width: 45%; border-radius: 10px; }
+  .last-call p { margin: 0; font-size: 22px; color: #8a1020; }
+  .reg-closed { font-size: 20px; font-weight: 700; color: var(--indigo); margin: 0 0 24px; }
+  @media (max-width: 760px) {
+    .last-call { flex-direction: column; text-align: center; }
+    .last-call img { width: 100%; max-width: 420px; }
+    .last-call p { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .closing-cta { animation: closing-pulse 1.8s ease-in-out infinite; }
+    @keyframes closing-pulse { 50% { transform: scale(1.06); } }
+  }
+
+  /* Top bar */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 250, 241, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 700; color: var(--indigo); text-decoration: none; font-size: 23px; line-height: 1.2; }
+  .brand-logo { height: 68px; width: auto; flex: none; margin: 4px 0; }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .langs { display: inline-flex; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px; }
+  .langs button {
+    font: inherit; font-size: 15px; font-weight: 600; line-height: 1;
+    border: 0; background: transparent; color: var(--muted);
+    padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .langs button[aria-pressed="true"] { background: var(--indigo); color: #fff; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 800;
+    background: var(--saffron); color: #6a1d00;
+    border-radius: 999px; padding: 10px 22px;
+    box-shadow: 0 2px 0 #c97f0a;
+    transition: transform .1s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #ffb636; transform: translateY(-1px); }
+  .btn.big { font-size: 20px; padding: 14px 32px; }
+
+  /* Hero */
+  .hero { padding: 32px 0 8px; text-align: center; }
+  .poster { border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(120, 70, 0, .15); background: #fff; }
+  .edition { margin: 28px 0 4px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sunset); font-size: 14px; }
+  h1 { font-family: var(--font-heading); color: var(--indigo); font-size: clamp(32px, 6vw, 54px); line-height: 1.1; margin: 0; }
+  h1 .np { display: block; font-family: var(--font-body); color: var(--saffron); font-weight: 800; text-shadow: 2px 2px 0 #8a1f1f; font-size: .8em; margin-top: 6px; }
+  h1 .en-sub { display: block; font-family: var(--font-heading); color: var(--saffron); text-shadow: 2px 2px 0 #8a1f1f; font-size: .6em; margin-top: 8px; }
+  .hero-top { margin-bottom: 24px; }
+  .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+  .route { scroll-margin-top: 70px; }
+  .heritage-link {
+    display: inline-block; text-decoration: none; font-weight: 800; font-size: 17px;
+    color: var(--indigo); background: var(--card); border: 2px solid var(--indigo); border-radius: 999px; padding: 7px 18px;
+  }
+  .heritage-link:hover { background: var(--indigo); color: #fff; }
+  .heritage-more { margin-top: 18px; }
+  .route { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .route-map { display: block; max-width: 860px; margin: 8px auto 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(120, 70, 0, .12); cursor: zoom-in; }
+  .heritage-more a { font-weight: 700; }
+  .hero-top .edition { margin-top: 0; font-size: clamp(17px, 2vw, 21px); }
+  .hero-top h1 { font-size: clamp(26px, 3.3vw, 32px); }
+  .tagline-ne { margin: 0 auto 6px; max-width: 900px; color: var(--sunset); font-weight: 600; font-size: clamp(20px, 2.6vw, 25px); line-height: 1.4; }
+  .subhead { margin: 14px auto 22px; max-width: 760px; color: var(--muted); }
+  .countdown { margin: 14px 0 22px; color: var(--muted); }
+
+  /* Key facts */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 8px; text-align: left; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .fact svg { flex: none; width: 28px; height: 28px; color: var(--sunset); margin-top: 2px; }
+  .fact b { display: block; color: var(--indigo); }
+  .fact span { color: var(--muted); font-size: 16px; }
+
+  section { padding: 44px 0; }
+  h2 { font-family: var(--font-heading); color: var(--indigo); font-size: clamp(24px, 3.5vw, 32px); margin: 0 0 18px; }
+  .lead { font-size: 19px; }
+  .alt { background: #fff3dc; }
+
+  /* Program */
+  .program { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .item { background: var(--card); border-radius: 12px; border: 1px solid var(--line); overflow: hidden; }
+  .item .media { width: 100%; aspect-ratio: 940 / 788; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+  /* Whole card clickable */
+  .item.linked { position: relative; transition: transform .15s ease, box-shadow .15s ease; }
+  .item.linked:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(120, 70, 0, .15); }
+  .card-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .card-link:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+  .item .ph { display: flex; align-items: center; justify-content: center; font-size: 64px; background: #fdebd0; }
+  .item h3 { margin: 14px 18px 4px; font-size: 18px; color: var(--ink); }
+  .item p { margin: 0 18px 18px; color: var(--muted); font-size: 16px; }
+
+  .includes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .pill { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-weight: 600; color: var(--gold); }
+
+  /* Tickets */
+  .tickets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ticket { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 20px; text-align: center; display: flex; flex-direction: column; }
+  .ticket.best { border: 2px solid var(--saffron); box-shadow: 0 8px 22px rgba(245, 166, 35, .25); position: relative; }
+  .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--saffron); color: #6a1d00; font-weight: 800; font-size: 13px; padding: 2px 12px; border-radius: 999px; white-space: nowrap; }
+  .ticket .price { font-family: var(--font-heading); font-size: 34px; color: var(--indigo); font-weight: 700; }
+  .ticket .price small { font-size: 18px; color: var(--muted); font-weight: 400; }
+  .ticket .what { margin: 8px 0 0; color: var(--muted); }
+  .ticket .what small { display: block; margin-top: 8px; font-size: 15px; line-height: 1.45; }
+  .after-tickets { text-align: center; margin-top: 26px; }
+
+  /* Facilities */
+  .facilities { display: flex; flex-wrap: wrap; gap: 12px; }
+  .facility { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; font-weight: 600; }
+  .facility svg { width: 22px; height: 22px; color: #2e8b57; }
+
+  /* Organizers + FAQ */
+  .org { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .org li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; }
+  .org b { color: var(--indigo); }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  .faq summary { font-weight: 600; cursor: pointer; color: var(--indigo); }
+  .faq details p { margin: 10px 0 0; color: var(--muted); }
+
+  /* Blood donation */
+  .blood { background: #fdecea; scroll-margin-top: 64px; }
+  .blood h2 { color: #b3121a; }
+  .blood .facts { margin: 22px 0 18px; }
+  .blood .fact { border-color: #f5c9c4; }
+  .blood .fact svg { color: #c8102e; }
+  .perks { margin: 0; padding-left: 22px; }
+  .perks li { margin: 4px 0; }
+  .perks li::marker { color: #c8102e; }
+
+  /* CTA */
+  .cta { text-align: center; background: linear-gradient(160deg, #ffcf6b 0%, var(--saffron) 45%, var(--sunset) 100%); color: #3b1300; }
+  .cta h2 { color: #2a0f6b; }
+  .cta p { max-width: 640px; margin: 0 auto 24px; font-size: 19px; }
+  .cta .btn { background: var(--indigo); color: #fff; box-shadow: 0 3px 0 #11115a; }
+  .cta .btn:hover { background: #2f2fb0; }
+
+  footer { padding: 32px 0 40px; text-align: center; color: var(--muted); font-size: 16px; }
+  .social { display: flex; justify-content: center; gap: 14px; margin: 10px 0 16px; }
+  .social a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 16px; }
+  .social svg { width: 20px; height: 20px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .facts, .tickets { grid-template-columns: 1fr; }
+    .tickets { gap: 22px; }
+    .top .btn { padding: 8px 14px; font-size: 15px; }
+    .brand { font-size: 17px; }
+    .brand-logo { height: 54px; }
+    section { padding: 34px 0; }
+  }
+  @media (max-width: 420px) {
+    .top .wrap { gap: 8px; }
+    .top-actions { gap: 6px; }
+    .brand { font-size: 14px; max-width: 160px; gap: 6px; }
+    .brand-logo { height: 46px; }
+    .langs button { padding: 7px 9px; font-size: 14px; }
+    .top .btn { padding: 8px 12px; font-size: 14px; }
+  }
+
+  /* ---------- Shared across pages (added for the multi-race site) ---------- */
+
+  /* Tab row under the top bar: upcoming race | past races */
+  .tabs { background: var(--card); border-bottom: 1px solid var(--line); }
+  .tabs .wrap { display: flex; gap: 6px; overflow-x: auto; }
+  .tabs a {
+    flex: none; text-decoration: none; font-weight: 700; color: var(--muted);
+    padding: 10px 14px; border-bottom: 3px solid transparent;
+  }
+  .tabs a:hover { color: var(--indigo); }
+  .tabs a[aria-current="page"] { color: var(--indigo); border-bottom-color: var(--sunset); }
+
+  /* Static notice bar (e.g. "Thank you" on a finished race) */
+  .notice { display: block; text-align: center; background: var(--indigo); color: #fff; font-weight: 800; font-size: 18px; padding: 10px 16px; line-height: 1.35; text-decoration: none; }
+  a.notice:hover { background: #2f2fb0; }
+
+  /* "Completed" badge on a past race */
+  .done-badge { display: inline-block; margin: 0 0 10px; background: #e7f4ec; color: #1f6b3e; border: 1px solid #bfe0cb; font-weight: 800; font-size: 15px; border-radius: 999px; padding: 4px 14px; }
+
+  /* Page heading block (home, past races) */
+  .page-head { text-align: center; padding: 40px 0 8px; }
+  .page-head .kicker { margin: 0 0 6px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sunset); font-size: clamp(15px, 2vw, 19px); }
+  .page-head p.lead { max-width: 720px; margin: 12px auto 0; color: var(--muted); }
+
+  /* Race cards (past races, home recap) */
+  .race-list { display: grid; gap: 20px; padding: 24px 0 8px; }
+  .race-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 22px rgba(120, 70, 0, .08); }
+  .race-card .race-img { display: block; background: #fff; }
+  .race-card .race-img img { width: 100%; height: 100%; object-fit: contain; }
+  .race-card .race-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .race-card h2, .race-card h3 { font-family: var(--font-heading); color: var(--indigo); margin: 0; font-size: clamp(22px, 3vw, 28px); }
+  .race-card .done-badge { align-self: flex-start; margin: 0; }
+  .race-card .meta { margin: 0; color: var(--sunset); font-weight: 700; }
+  .race-card p { margin: 0; color: var(--muted); }
+  .race-card .race-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+  [lang="ne"] .race-card h2, [lang="ne"] .race-card h3 { font-family: var(--font-body); font-weight: 800; }
+  @media (max-width: 760px) {
+    .race-card { grid-template-columns: 1fr; }
+    .tabs a { padding: 9px 10px; font-size: 16px; }
+  }
+
+  /* ---------- Upcoming race home page ---------- */
+  .race-hero { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 36px; align-items: center; padding: 36px 0 12px; }
+  .race-hero .poster { border-radius: 16px; }
+  .race-hero .kicker { margin: 0 0 8px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--sunset); font-size: clamp(14px, 1.8vw, 17px); }
+  .race-hero h1 { font-size: clamp(30px, 4.6vw, 46px); }
+  .race-hero .motto { margin: 10px 0 4px; font-weight: 800; font-size: clamp(22px, 3vw, 30px); color: #c8102e; }
+  .race-hero .countdown { margin: 4px 0 18px; font-weight: 700; color: var(--indigo); }
+  .race-hero .facts { grid-template-columns: 1fr; margin: 0 0 18px; }
+  .reg-soon { background: #fff3dc; border: 2px dashed var(--saffron); border-radius: 14px; padding: 16px 18px; }
+  .reg-soon b { display: block; font-size: 21px; color: #8a3a00; }
+  .reg-soon p { margin: 4px 0 12px; color: var(--muted); }
+  .reg-soon .social { justify-content: flex-start; margin: 0; flex-wrap: wrap; }
+  .unity { text-align: center; background: linear-gradient(160deg, #c8102e 0%, #8a1020 100%); color: #fff; }
+  .unity p { margin: 0; font-weight: 800; font-size: clamp(22px, 3.2vw, 32px); line-height: 1.3; }
+  .photo-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .photo-strip a { scroll-snap-align: start; border-radius: 12px; overflow: hidden; display: block; background: #eee; }
+  .photo-strip img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .2s ease; }
+  .photo-strip a:hover img { transform: scale(1.03); }
+  .credit { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 860px) {
+    .race-hero { grid-template-columns: 1fr; gap: 22px; text-align: center; }
+    .race-hero .poster { max-width: 420px; margin: 0 auto; }
+    .race-hero .facts { text-align: left; }
+    .reg-soon { text-align: left; }
+    .photo-strip { grid-auto-columns: 78%; }
+  }

@@ -1,544 +1,156 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-title-en="2nd National Topi Day Run 2027 · Himalayan Running Club" data-title-ne="दोस्रो राष्ट्रिय टोपी दिवस दौड २०८३ · हिमालयन रनिङ क्लब">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galli Run 2026 · Himalayan Running Club</title>
-<meta name="description" content="Galli Run 2026, second edition: an approx. 8.5 km run through the gallis of Patan, followed by Newari Bhoj, live music, an art exhibition and blood donation. Sunday 29 Nov 2026, 3 PM, Chyasal, Lalitpur.">
+<title>2nd National Topi Day Run 2027 · Himalayan Running Club</title>
+<script>
+  // Old Galli Run links (himalayanrunningclub.com/#route-en etc.) now live on the Galli Run page.
+  (function () {
+    var old = ['route-en', 'route-ne', 'blood-en', 'blood-ne', 'tickets'];
+    var h = location.hash.slice(1);
+    if (old.indexOf(h) !== -1) location.replace('galli-run-2026/' + location.search + location.hash);
+  })();
+</script>
+<meta name="description" content="2nd National Topi Day Run 2027: Saturday, 2 January 2027 (18 Poush 2083) at Patan Durbar Square. 4.5 km and 8 km. Wear your Dhaka Topi, run with pride. Registration opens soon.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.himalayanrunningclub.com/">
-<meta property="og:title" content="Galli Run 2026 · Himalayan Running Club">
-<meta property="og:description" content="Run the heritage, taste the culture, feel the art, live the music. Sunday 29 Nov 2026 · 3 PM · Chyasal, Patan.">
-<meta property="og:image" content="https://www.himalayanrunningclub.com/galli-run-2026-poster.webp">
+<meta property="og:title" content="2nd National Topi Day Run 2027 · Our Topi, Our Unity">
+<meta property="og:description" content="Saturday, 2 Jan 2027 · Patan Durbar Square · 4.5 km & 8 km. Registration opens soon.">
+<meta property="og:image" content="https://www.himalayanrunningclub.com/topi-day-run-2027/save-the-date.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --saffron: #f5a623;
-    --sunset: #e8611c;
-    --gold: #9a6b12;
-    --indigo: #23238f;
-    --ink: #1d1a17;
-    --muted: #5d554b;
-    --paper: #fffaf1;
-    --card: #ffffff;
-    --line: #eedfc4;
-    --font-heading: "Libre Baskerville", Georgia, serif;
-    --font-body: "Mukta", system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 18px;
-    line-height: 1.55;
-  }
-  a { color: var(--indigo); }
-  img { max-width: 100%; height: auto; display: block; }
-  [hidden] { display: none !important; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-
-  /* Devanagari: Libre Baskerville has no Nepali glyphs, so Nepali headings use Mukta */
-  [lang="ne"] h1, [lang="ne"] h2, [lang="ne"] .brand, [lang="ne"] .price { font-family: var(--font-body); font-weight: 800; }
-
-  /* "Registration closing soon" banner */
-  .closing {
-    display: block; text-align: center; text-decoration: none;
-    background: #c8102e; color: #fff;
-    font-weight: 800; font-size: 18px; letter-spacing: .02em;
-    padding: 10px 16px; line-height: 1.35;
-  }
-  .closing-cta { display: inline-block; margin-left: 10px; background: #fff; color: #c8102e; border-radius: 999px; padding: 2px 12px; font-size: 15px; }
-  .closing:hover .closing-cta { background: var(--saffron); color: #6a1d00; }
-  .closing.is-closed { background: var(--indigo); cursor: default; }
-  .btn.is-disabled, .cta .btn.is-disabled { background: #cfc8bd; color: #6b645b; box-shadow: none; cursor: not-allowed; pointer-events: none; transform: none; }
-  .last-call { display: flex; align-items: center; gap: 24px; background: var(--card); border: 2px solid #c8102e; border-radius: 14px; padding: 16px; margin: 0 0 28px; }
-  .last-call img { width: 300px; max-width: 45%; border-radius: 10px; }
-  .last-call p { margin: 0; font-size: 22px; color: #8a1020; }
-  .reg-closed { font-size: 20px; font-weight: 700; color: var(--indigo); margin: 0 0 24px; }
-  @media (max-width: 760px) {
-    .last-call { flex-direction: column; text-align: center; }
-    .last-call img { width: 100%; max-width: 420px; }
-    .last-call p { font-size: 19px; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .closing-cta { animation: closing-pulse 1.8s ease-in-out infinite; }
-    @keyframes closing-pulse { 50% { transform: scale(1.06); } }
-  }
-
-  /* Top bar */
-  .top {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(255, 250, 241, .92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 700; color: var(--indigo); text-decoration: none; font-size: 23px; line-height: 1.2; }
-  .brand-logo { height: 68px; width: auto; flex: none; margin: 4px 0; }
-  .top-actions { display: flex; align-items: center; gap: 10px; }
-  .langs { display: inline-flex; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px; }
-  .langs button {
-    font: inherit; font-size: 15px; font-weight: 600; line-height: 1;
-    border: 0; background: transparent; color: var(--muted);
-    padding: 7px 12px; border-radius: 999px; cursor: pointer;
-  }
-  .langs button[aria-pressed="true"] { background: var(--indigo); color: #fff; }
-  .btn {
-    display: inline-block; text-decoration: none; font-weight: 800;
-    background: var(--saffron); color: #6a1d00;
-    border-radius: 999px; padding: 10px 22px;
-    box-shadow: 0 2px 0 #c97f0a;
-    transition: transform .1s ease, background .15s ease;
-    white-space: nowrap;
-  }
-  .btn:hover { background: #ffb636; transform: translateY(-1px); }
-  .btn.big { font-size: 20px; padding: 14px 32px; }
-
-  /* Hero */
-  .hero { padding: 32px 0 8px; text-align: center; }
-  .poster { border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(120, 70, 0, .15); background: #fff; }
-  .edition { margin: 28px 0 4px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sunset); font-size: 14px; }
-  h1 { font-family: var(--font-heading); color: var(--indigo); font-size: clamp(32px, 6vw, 54px); line-height: 1.1; margin: 0; }
-  h1 .np { display: block; font-family: var(--font-body); color: var(--saffron); font-weight: 800; text-shadow: 2px 2px 0 #8a1f1f; font-size: .8em; margin-top: 6px; }
-  h1 .en-sub { display: block; font-family: var(--font-heading); color: var(--saffron); text-shadow: 2px 2px 0 #8a1f1f; font-size: .6em; margin-top: 8px; }
-  .hero-top { margin-bottom: 24px; }
-  .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
-  .route { scroll-margin-top: 70px; }
-  .heritage-link {
-    display: inline-block; text-decoration: none; font-weight: 800; font-size: 17px;
-    color: var(--indigo); background: var(--card); border: 2px solid var(--indigo); border-radius: 999px; padding: 7px 18px;
-  }
-  .heritage-link:hover { background: var(--indigo); color: #fff; }
-  .heritage-more { margin-top: 18px; }
-  .route { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .route-map { display: block; max-width: 860px; margin: 8px auto 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(120, 70, 0, .12); cursor: zoom-in; }
-  .heritage-more a { font-weight: 700; }
-  .hero-top .edition { margin-top: 0; font-size: clamp(17px, 2vw, 21px); }
-  .hero-top h1 { font-size: clamp(26px, 3.3vw, 32px); }
-  .tagline-ne { margin: 0 auto 6px; max-width: 900px; color: var(--sunset); font-weight: 600; font-size: clamp(20px, 2.6vw, 25px); line-height: 1.4; }
-  .subhead { margin: 14px auto 22px; max-width: 760px; color: var(--muted); }
-  .countdown { margin: 14px 0 22px; color: var(--muted); }
-
-  /* Key facts */
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 8px; text-align: left; }
-  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
-  .fact svg { flex: none; width: 28px; height: 28px; color: var(--sunset); margin-top: 2px; }
-  .fact b { display: block; color: var(--indigo); }
-  .fact span { color: var(--muted); font-size: 16px; }
-
-  section { padding: 44px 0; }
-  h2 { font-family: var(--font-heading); color: var(--indigo); font-size: clamp(24px, 3.5vw, 32px); margin: 0 0 18px; }
-  .lead { font-size: 19px; }
-  .alt { background: #fff3dc; }
-
-  /* Program */
-  .program { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
-  .item { background: var(--card); border-radius: 12px; border: 1px solid var(--line); overflow: hidden; }
-  .item .media { width: 100%; aspect-ratio: 940 / 788; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
-  /* Whole card clickable */
-  .item.linked { position: relative; transition: transform .15s ease, box-shadow .15s ease; }
-  .item.linked:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(120, 70, 0, .15); }
-  .card-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
-  .card-link:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
-  .item .ph { display: flex; align-items: center; justify-content: center; font-size: 64px; background: #fdebd0; }
-  .item h3 { margin: 14px 18px 4px; font-size: 18px; color: var(--ink); }
-  .item p { margin: 0 18px 18px; color: var(--muted); font-size: 16px; }
-
-  .includes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  .pill { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-weight: 600; color: var(--gold); }
-
-  /* Tickets */
-  .tickets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .ticket { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 20px; text-align: center; display: flex; flex-direction: column; }
-  .ticket.best { border: 2px solid var(--saffron); box-shadow: 0 8px 22px rgba(245, 166, 35, .25); position: relative; }
-  .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--saffron); color: #6a1d00; font-weight: 800; font-size: 13px; padding: 2px 12px; border-radius: 999px; white-space: nowrap; }
-  .ticket .price { font-family: var(--font-heading); font-size: 34px; color: var(--indigo); font-weight: 700; }
-  .ticket .price small { font-size: 18px; color: var(--muted); font-weight: 400; }
-  .ticket .what { margin: 8px 0 0; color: var(--muted); }
-  .ticket .what small { display: block; margin-top: 8px; font-size: 15px; line-height: 1.45; }
-  .after-tickets { text-align: center; margin-top: 26px; }
-
-  /* Facilities */
-  .facilities { display: flex; flex-wrap: wrap; gap: 12px; }
-  .facility { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; font-weight: 600; }
-  .facility svg { width: 22px; height: 22px; color: #2e8b57; }
-
-  /* Organizers + FAQ */
-  .org { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .org li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; }
-  .org b { color: var(--indigo); }
-  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
-  .faq summary { font-weight: 600; cursor: pointer; color: var(--indigo); }
-  .faq details p { margin: 10px 0 0; color: var(--muted); }
-
-  /* Blood donation */
-  .blood { background: #fdecea; scroll-margin-top: 64px; }
-  .blood h2 { color: #b3121a; }
-  .blood .facts { margin: 22px 0 18px; }
-  .blood .fact { border-color: #f5c9c4; }
-  .blood .fact svg { color: #c8102e; }
-  .perks { margin: 0; padding-left: 22px; }
-  .perks li { margin: 4px 0; }
-  .perks li::marker { color: #c8102e; }
-
-  /* CTA */
-  .cta { text-align: center; background: linear-gradient(160deg, #ffcf6b 0%, var(--saffron) 45%, var(--sunset) 100%); color: #3b1300; }
-  .cta h2 { color: #2a0f6b; }
-  .cta p { max-width: 640px; margin: 0 auto 24px; font-size: 19px; }
-  .cta .btn { background: var(--indigo); color: #fff; box-shadow: 0 3px 0 #11115a; }
-  .cta .btn:hover { background: #2f2fb0; }
-
-  footer { padding: 32px 0 40px; text-align: center; color: var(--muted); font-size: 16px; }
-  .social { display: flex; justify-content: center; gap: 14px; margin: 10px 0 16px; }
-  .social a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 16px; }
-  .social svg { width: 20px; height: 20px; }
-
-  @media (max-width: 760px) {
-    body { font-size: 17px; }
-    .facts, .tickets { grid-template-columns: 1fr; }
-    .tickets { gap: 22px; }
-    .top .btn { padding: 8px 14px; font-size: 15px; }
-    .brand { font-size: 17px; }
-    .brand-logo { height: 54px; }
-    section { padding: 34px 0; }
-  }
-  @media (max-width: 420px) {
-    .top .wrap { gap: 8px; }
-    .top-actions { gap: 6px; }
-    .brand { font-size: 14px; max-width: 160px; gap: 6px; }
-    .brand-logo { height: 46px; }
-    .langs button { padding: 7px 9px; font-size: 14px; }
-    .top .btn { padding: 8px 12px; font-size: 14px; }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<a class="closing" id="closing" href="https://docs.google.com/forms/d/e/1FAIpQLSdPWwAnvQ1sj2Uc_uJWBFY7emI85r5O5_gUUrW-jGQ59wdAfA/viewform" target="_blank" rel="noopener">
-  <span data-only="en">
-    <span class="when-open">📣 Last Call to Join the Run! Registration closes Saturday, 28 Nov · 2:00 PM <span class="closing-cta">Register now →</span></span>
-    <span class="when-closed" hidden>Registration is now closed. See you at Galli Run on Sunday!</span>
-  </span>
-  <span data-only="ne" lang="ne" hidden>
-    <span class="when-open">📣 दौडमा सहभागी हुने अन्तिम मौका! दर्ता शनिबार, मङ्सिर १२ गते दिउँसो २:०० बजे बन्द हुन्छ <span class="closing-cta">अहिले दर्ता गर्नुहोस् →</span></span>
-    <span class="when-closed" hidden>दर्ता बन्द भइसकेको छ। आइतबार गल्ली दौडमा भेटौँ!</span>
-  </span>
-</a>
+<div class="notice"><span data-only="en">📣 Save the date: Saturday, 2 January 2027 · Registration opens soon</span><span data-only="ne" lang="ne" hidden>📣 मिति याद राख्नुहोस्: २०८३ पुस १८ गते, शनिबार · दर्ता छिट्टै खुल्दैछ</span></div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img class="brand-logo" src="hrc-logo.png" width="400" height="317" alt=""><span data-only="en">Himalayan Running Club</span><span data-only="ne" lang="ne" hidden>हिमालयन रनिङ क्लब</span></a>
+    <a class="brand" href="./"><img class="brand-logo" src="hrc-logo.png" width="400" height="317" alt=""><span data-only="en">Himalayan Running Club</span><span data-only="ne" lang="ne" hidden>हिमालयन रनिङ क्लब</span></a>
     <div class="top-actions">
       <div class="langs" role="group" aria-label="Language / भाषा">
         <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-set-lang="ne" aria-pressed="false" lang="ne">नेपाली</button>
       </div>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdPWwAnvQ1sj2Uc_uJWBFY7emI85r5O5_gUUrW-jGQ59wdAfA/viewform" target="_blank" rel="noopener"><span data-only="en">Register</span><span data-only="ne" lang="ne" hidden>दर्ता</span></a>
     </div>
   </div>
 </header>
 
-<div class="wrap hero" style="padding-bottom:0">
-  <div class="hero-top" data-only="en" lang="en">
-    <p class="edition">Second edition</p>
-    <h1>Galli Run 2026</h1>
-    <div class="hero-links">
-      <a class="heritage-link" href="#route-en">🗺️ See the route map ↓</a>
-      <a class="heritage-link" href="heritage.html">🏛️ Explore the heritage on the route →</a>
-    </div>
+<nav class="tabs" aria-label="Races">
+  <div class="wrap">
+    <a href="./" aria-current="page"><span data-only="en">Upcoming race</span><span data-only="ne" lang="ne" hidden>आगामी दौड</span></a>
+    <a href="past-races/"><span data-only="en">Past Races</span><span data-only="ne" lang="ne" hidden>विगतका दौडहरू</span></a>
   </div>
-  <div class="hero-top" data-only="ne" lang="ne" hidden>
-    <p class="tagline-ne">सम्पदामा दौडनुहोस्, संस्कृतिको स्वाद लिनुहोस्, कलाको अनुभूति गर्नुहोस्, र सङ्गीतमा रमाउनुहोस्।</p>
-    <h1>गल्ली दौड २०२६</h1>
-    <div class="hero-links">
-      <a class="heritage-link" href="#route-ne">🗺️ दौडमार्गको नक्सा हेर्नुहोस् ↓</a>
-      <a class="heritage-link" href="heritage.html">🏛️ दौडमार्गका सम्पदाहरू हेर्नुहोस् →</a>
+</nav>
+
+<div class="wrap race-hero">
+  <div class="poster"><img src="topi-day-run-2027/poster.jpg" width="900" height="1350" alt="2nd National Topi Day Run poster: runners of all ages in Dhaka Topis in front of a stupa and temples, with the Nepali flag. Our Topi, Our Unity."></div>
+
+  <div>
+    <!-- English -->
+    <div data-only="en" lang="en">
+      <p class="kicker">Celebrating National Dhaka Topi Day</p>
+      <h1>2nd National Topi Day Run 2027</h1>
+      <p class="motto">Our Topi, Our Unity!</p>
+      <p class="countdown" data-countdown="en"></p>
     </div>
-  </div>
-  <div class="poster">
-    <img src="galli-run-2026-poster.webp" width="2000" height="1000" alt="Galli Run 2026 poster: Himalayan Running Club, approx. 8.5 km, Sunday 29 November 2026 at 3 PM, Chyasal Tole, Patan, Lalitpur">
+    <!-- Nepali -->
+    <div data-only="ne" lang="ne" hidden>
+      <p class="kicker">राष्ट्रिय ढाका टोपी दिवसको उपलक्ष्यमा</p>
+      <h1>दोस्रो राष्ट्रिय टोपी दिवस दौड २०८३</h1>
+      <p class="motto">हाम्रो टोपी, हाम्रो एकता!</p>
+      <p class="countdown" data-countdown="ne"></p>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <div><b><span data-only="en">Saturday, 2 January 2027</span><span data-only="ne" lang="ne" hidden>२०८३ पुस १८ गते, शनिबार</span></b><span><span data-only="en">18 Poush 2083</span><span data-only="ne" lang="ne" hidden>२ जनवरी २०२७</span></span></div>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2v5M10 15l1-6 4 3 3 1M7 10l3-2"/></svg>
+        <div><b><span data-only="en">4.5 km and 8 km</span><span data-only="ne" lang="ne" hidden>४.५ कि.मी. र ८ कि.मी.</span></b><span><span data-only="en">Two categories, for every age</span><span data-only="ne" lang="ne" hidden>सबै उमेरका लागि दुई विधा</span></span></div>
+      </div>
+      <div class="fact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><b><span data-only="en">Patan Durbar Square</span><span data-only="ne" lang="ne" hidden>पाटन दरबार क्षेत्र</span></b><span>Lalitpur · <a href="https://www.google.com/maps/search/?api=1&amp;query=Patan+Durbar+Square%2C+Lalitpur" target="_blank" rel="noopener"><span data-only="en">Map</span><span data-only="ne" lang="ne" hidden>नक्सा</span></a></span></div>
+      </div>
+    </div>
+
+    <div class="reg-soon">
+      <b><span data-only="en">Registration opens soon!</span><span data-only="ne" lang="ne" hidden>दर्ता छिट्टै खुल्दैछ!</span></b>
+      <p><span data-only="en">Places go fast. Follow us to be the first to know when registration opens.</span><span data-only="ne" lang="ne" hidden>स्थान छिट्टै भरिन्छ। दर्ता खुल्नासाथ थाहा पाउन हामीलाई फलो गर्नुहोस्।</span></p>
+      <div class="social">
+        <a href="https://www.instagram.com/himalayan.running/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/himalayanrunningclub/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>
+          Facebook
+        </a>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- ============================ ENGLISH ============================ -->
-<main data-only="en" lang="en">
-  <div class="wrap hero">
-    <p class="countdown" data-countdown="en">Approx. 8.5 km through the gallis of Patan</p>
-    <a class="btn big" href="https://docs.google.com/forms/d/e/1FAIpQLSdPWwAnvQ1sj2Uc_uJWBFY7emI85r5O5_gUUrW-jGQ59wdAfA/viewform" target="_blank" rel="noopener">Register now</a>
-
-    <div class="facts">
-      <div class="fact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        <div><b>Sunday, 29 Nov 2026</b><span>13 Mangsir, 2083</span></div>
-      </div>
-      <div class="fact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <div><b>3 PM – 10 PM</b><span>Run first, then bhoj, music &amp; art</span></div>
-      </div>
-      <div class="fact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <div><b>Chyasal, Patan, Lalitpur</b><span>Concert venue: Chikanbahi, Chyasal · <a href="https://www.google.com/maps/search/?api=1&amp;query=Chyasal%2C+Patan%2C+Lalitpur" target="_blank" rel="noopener">Map</a></span></div>
-      </div>
+<section>
+  <div class="wrap">
+    <div data-only="en" lang="en">
+      <h2>Why we run</h2>
+      <p class="lead">The Dhaka Topi is a proud symbol of Nepali identity, heritage and unity. On National Dhaka Topi Day, put on your Topi and run with us through Patan Durbar Square: people of every age and background, together.</p>
+      <p class="lead">After a fantastic first edition in 2026, the National Topi Day Run is back.</p>
+    </div>
+    <div data-only="ne" lang="ne" hidden>
+      <h2>हामी किन दौडन्छौँ</h2>
+      <p class="lead">ढाका टोपी नेपाली पहिचान, सम्पदा र एकताको गौरवपूर्ण प्रतीक हो। राष्ट्रिय ढाका टोपी दिवसमा टोपी लगाएर पाटन दरबार क्षेत्रमा हामीसँगै दौडनुहोस् — सबै उमेर र समुदायका मानिसहरू, एकसाथ।</p>
+      <p class="lead">२०८२ को सफल पहिलो संस्करणपछि राष्ट्रिय टोपी दिवस दौड फेरि फर्किएको छ।</p>
     </div>
   </div>
+</section>
 
-  <section>
-    <div class="wrap">
-      <h2>About the run</h2>
-      <p class="lead">The Himalayan Running Club is thrilled to announce the <strong>second edition of Galli Run 2026</strong>, a unique running experience that takes participants through the rich heritage of the ancient city of Patan. Runners will experience running through the gallis of Patan, surrounded by the culture, heritage and charm this historic city has to offer.</p>
-      <p class="lead">All runners will receive a <strong>medal</strong> and a <strong>T-shirt</strong> as part of their participation. The run is followed by a traditional Newari Bhoj, live music and an art exhibition, making it a celebration of culture, community and fitness.</p>
-      <div class="includes">
-        <span class="pill">🏅 Medal</span>
-        <span class="pill">👕 T-shirt</span>
-        <span class="pill">🥤 Refreshment</span>
-      </div>
-      <p class="lead heritage-more"><a href="heritage.html">Discover the 34 heritage sites of Patan: their history and legends →</a></p>
-    </div>
-  </section>
-
-  <section class="route" id="route-en">
-    <div class="wrap">
-      <h2>Route map</h2>
-      <p class="lead">Start and finish at Chyasal, through the gallis and bahals of Patan. Tap the map to see it full size.</p>
-      <a class="route-map" href="route-map.jpg" target="_blank" rel="noopener"><img src="route-map.jpg" width="1600" height="1552" loading="lazy" alt="Galli Run route map: a loop from Chyasal through Patan with 25 numbered heritage stops, including Patan Durbar Square, Kumbeshwor Temple and the Northern Ashok Stupa"></a>
-      <p class="heritage-more"><a href="heritage.html">Read about the heritage sites on the route →</a></p>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <h2>The evening</h2>
-      <div class="program">
-        <div class="item"><img class="media" src="galli2ndedition.jpeg" width="940" height="788" loading="lazy" alt="Galli Run 2nd Edition logo"><h3>Galli Run</h3><p>Approx. 8.5 km through the heritage lanes of Patan.</p></div>
-        <div class="item"><img class="media" src="newaribhoj.jpeg" width="940" height="788" loading="lazy" alt="A Newari Bhoj plate: beaten rice, beans, curries and meat on a leaf plate"><h3>Newari Bhoj</h3><p>A traditional Newari feast after the run.</p></div>
-        <div class="item linked"><a class="card-link" href="#blood-en" aria-label="Blood donation details"></a><img class="media" src="blooddonation.jpeg" width="940" height="788" loading="lazy" alt="Blood Donation, with a red blood drop"><h3>Blood donation</h3><p>Give blood, save lives. Sat 28 Nov, 8 AM – 12 noon.<br><b>RSVP:</b> Mr. Ratna Byanjankar, 9841254761</p></div>
-        <div class="item"><img class="media" src="art1.jpeg" width="940" height="788" loading="lazy" alt="Art Exhibition: pencil drawings of a cupcake, hands with butterflies, and a hair bow"><h3>Art exhibition</h3><p>Curated by <strong>The Precious Arts</strong>.</p></div>
-        <div class="item"><img class="media" src="music1.jpeg" width="940" height="788" loading="lazy" alt="Live Music, with an illustrated sitar"><h3>Live music</h3><p><strong>Kanta Dab Dab</strong> and <strong>Flute Notes by Sangya</strong>.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blood" id="blood-en">
-    <div class="wrap">
-      <h2>Give Blood, Save Lives!</h2>
-      <p class="lead">The day before Galli Run, HRC is teaming up with <strong>Nepal Red Cross Society, Lalitpur Blood Transfusion Service</strong> to save lives. Be a hero: donate today.</p>
-      <div class="facts">
-        <div class="fact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-          <div><b>Saturday, 28 Nov 2026</b><span>12 Mangsir, 2083</span></div>
-        </div>
-        <div class="fact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <div><b>8 AM – 12 noon</b><span>The day before the run</span></div>
-        </div>
-        <div class="fact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <div><b>Chyasal Tole</b><span>Galli Run venue · <a href="https://shorturl.at/m3DP5" target="_blank" rel="noopener">Location</a></span></div>
-        </div>
-      </div>
-      <ul class="perks">
-        <li>Certificates &amp; refreshment will be provided.</li>
-        <li><b>RSVP:</b> Mr. Ratna Byanjankar, Blood bank in-charge · 9841254761</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="tickets">
-    <div class="wrap">
-      <h2>Tickets</h2>
-      <div class="last-call when-open">
-        <img src="last-call.png" width="635" height="535" alt="Last Call to Join the Run. Registration closes Saturday, 28 Nov, 2:00 PM">
-        <p><b>Last call!</b> Registration closes <b>Saturday, 28 Nov at 2:00 PM</b>.</p>
-      </div>
-      <p class="reg-closed when-closed" hidden>Registration is now closed.</p>
-      <div class="tickets">
-        <div class="ticket best">
-          <span class="badge">Full experience</span>
-          <div class="price"><small>Rs</small> 2,500</div>
-          <p class="what"><strong>Overall package</strong><br>Galli Run + Newari Bhoj + Live Music</p>
-        </div>
-        <div class="ticket">
-          <div class="price"><small>Rs</small> 1,500</div>
-          <p class="what"><strong>Bhoj &amp; music</strong><br>Newari Bhoj + Live Music</p>
-        </div>
-        <div class="ticket">
-          <div class="price"><small>Rs</small> 1,000</div>
-          <p class="what"><strong>Run only</strong><br>Galli Run</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <h2>Event facilities</h2>
-      <div class="facilities">
-        <div class="facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Drop bag</div>
-        <div class="facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Restroom</div>
-        <div class="facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Changing space</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="wrap">
-      <h2>Join us in Patan</h2>
-      <p>Join us for a day of saving lives, running, art and culture with a live music celebration in the ancient city of Patan. We look forward to seeing you there!</p>
-      <a class="btn big" href="https://docs.google.com/forms/d/e/1FAIpQLSdPWwAnvQ1sj2Uc_uJWBFY7emI85r5O5_gUUrW-jGQ59wdAfA/viewform" target="_blank" rel="noopener">Register for Galli Run</a>
-    </div>
-  </section>
-</main>
-
-<!-- ============================ NEPALI ============================ -->
-<main data-only="ne" lang="ne" hidden>
-  <div class="wrap hero">
-    <p class="subhead"><strong>हिमालयन रनिङ क्लब</strong> (<em>द हल्का रनर्स २०८१</em>) द्वारा आयोजित — पाटनका ऐतिहासिक गल्ली र बहालहरू हुँदै करिब ८.५ किलोमिटरको सम्पदा दौड, जसको समापनमा परम्परागत नेवारी भोज, कला प्रदर्शनी, रक्तदान कार्यक्रम र प्रत्यक्ष साङ्गीतिक प्रस्तुति रहनेछ।</p>
-    <p class="countdown" data-countdown="ne" hidden></p>
-    <a class="btn big" href="https://docs.google.com/forms/d/e/1FAIpQLSdPWwAnvQ1sj2Uc_uJWBFY7emI85r5O5_gUUrW-jGQ59wdAfA/viewform" target="_blank" rel="noopener">अहिले दर्ता गर्नुहोस्</a>
-
-    <div class="facts">
-      <div class="fact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        <div><b>२०८३ मङ्सिर १३ गते, आइतबार</b><span>२९ नोभेम्बर २०२६</span></div>
-      </div>
-      <div class="fact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <div><b>दिउँसो ३:०० बजे</b><span>दूरी: करिब ८.५ कि.मी.</span></div>
-      </div>
-      <div class="fact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <div><b>च्यासल टोल, पाटन, ललितपुर</b><span>कन्सर्ट तथा भोज स्थल: चिकंबही, च्यासल · <a href="https://www.google.com/maps/search/?api=1&amp;query=Chyasal%2C+Patan%2C+Lalitpur" target="_blank" rel="noopener">नक्सा</a></span></div>
-      </div>
-    </div>
+<section class="unity">
+  <div class="wrap">
+    <p data-only="en">Wear your Dhaka Topi. Run with pride. Celebrate our unity.</p>
+    <p data-only="ne" lang="ne" hidden>ढाका टोपी लगाऔँ। गर्वका साथ दौडौँ। हाम्रो एकता मनाऔँ।</p>
   </div>
+</section>
 
-  <section>
-    <div class="wrap">
-      <h2>केवल दौड मात्र होइन — पाटनको जीवन्त सम्पदाको उत्सव</h2>
-      <p class="lead">ललितपुरको ऐतिहासिक हृदयस्थललाई नजिकबाट अनुभूति गर्नुहोस्। <strong>गल्ली दौड २०२६</strong> ले धावकहरूलाई पाटनका प्राचीन बहाल, मन्दिर र ढुङ्गा छापिएका ऐतिहासिक गल्लीहरू हुँदै करिब <strong>८.५ किलोमिटर</strong>को यात्रामा लैजानेछ।</p>
-      <p class="lead">तपाईं व्यक्तिगत कीर्तिमानका लागि दौडनुहोस् वा समुदायको आत्मीयतामा रमाउन, दौडको समापनसँगै नेवारी आतिथ्य, दृश्य कला, सामाजिक सेवा (रक्तदान) र प्रत्यक्ष लोक-फ्युजन सङ्गीतको भव्य उत्सव सुरु हुनेछ।</p>
-      <p class="lead heritage-more"><a href="heritage.html">पाटनका ३४ सम्पदा स्थलहरूको इतिहास र किंवदन्ती पढ्नुहोस् →</a></p>
+<section class="alt">
+  <div class="wrap">
+    <h2><span data-only="en">Memories from the 1st Topi Day Run</span><span data-only="ne" lang="ne" hidden>पहिलो टोपी दिवस दौडका झलकहरू</span></h2>
+    <div class="photo-strip">
+      <a href="topi-day-run-2027/run-2026-1.jpg" target="_blank" rel="noopener"><img src="topi-day-run-2027/run-2026-1.jpg" width="1200" height="801" loading="lazy" alt="Runners in Dhaka Topis gathered at Patan Durbar Square"></a>
+      <a href="topi-day-run-2027/run-2026-2.jpg" target="_blank" rel="noopener"><img src="topi-day-run-2027/run-2026-2.jpg" width="1200" height="801" loading="lazy" alt="Smiling women runners in Dhaka Topis showing their finisher medals"></a>
+      <a href="topi-day-run-2027/run-2026-3.jpg" target="_blank" rel="noopener"><img src="topi-day-run-2027/run-2026-3.jpg" width="1200" height="801" loading="lazy" alt="A row of runners in Dhaka Topis with medals, hands joined in namaste"></a>
+      <a href="topi-day-run-2027/run-2026-4.jpg" target="_blank" rel="noopener"><img src="topi-day-run-2027/run-2026-4.jpg" width="1200" height="801" loading="lazy" alt="Organisers and guests in Dhaka Topis in front of the 1st National Topi Day Run 2082 banner"></a>
+      <a href="topi-day-run-2027/run-2026-5.jpg" target="_blank" rel="noopener"><img src="topi-day-run-2027/run-2026-5.jpg" width="1200" height="801" loading="lazy" alt="A crowd of runners in Dhaka Topis at the start"></a>
     </div>
-  </section>
+    <p class="credit"><span data-only="en">Photos: MTBROCKY · Swipe for more</span><span data-only="ne" lang="ne" hidden>तस्बिर: MTBROCKY · थप हेर्न स्वाइप गर्नुहोस्</span></p>
+  </div>
+</section>
 
-  <section class="route" id="route-ne">
-    <div class="wrap">
-      <h2>दौडमार्गको नक्सा</h2>
-      <p class="lead">च्यासलबाट सुरु भई पाटनका गल्ली र बहालहरू हुँदै च्यासलमै समापन। ठूलो आकारमा हेर्न नक्सामा थिच्नुहोस्।</p>
-      <a class="route-map" href="route-map.jpg" target="_blank" rel="noopener"><img src="route-map.jpg" width="1600" height="1552" loading="lazy" alt="गल्ली दौडको मार्ग नक्सा"></a>
-      <p class="heritage-more"><a href="heritage.html">दौडमार्गका सम्पदा स्थलहरूबारे पढ्नुहोस् →</a></p>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <h2>कार्यक्रममा के–के रहनेछन्?</h2>
-      <div class="program">
-        <div class="item"><img class="media" src="galli2ndedition.jpeg" width="940" height="788" loading="lazy" alt="Galli Run 2nd Edition logo"><h3>गल्ली दौड (करिब ८.५ कि.मी.)</h3><p>च्यासल र पाटनका ऐतिहासिक गल्लीहरूमा रोमाञ्चक दौड। प्रत्येक दर्ता भएका धावकले आकर्षक <strong>फिनिसर मेडल</strong>, <strong>आधिकारिक टि–सर्ट</strong> र <strong>रिफ्रेसमेन्ट</strong> प्राप्त गर्नुहुनेछ।</p></div>
-        <div class="item"><img class="media" src="newaribhoj.jpeg" width="940" height="788" loading="lazy" alt="A Newari Bhoj plate: beaten rice, beans, curries and meat on a leaf plate"><h3>परम्परागत नेवारी भोज</h3><p>दौडको समापनपछि मौलिक र स्वादिलो नेवारी भोजको आनन्द लिनुहोस्।</p></div>
-        <div class="item linked"><a class="card-link" href="#blood-ne" aria-label="रक्तदान विवरण"></a><img class="media" src="blooddonation.jpeg" width="940" height="788" loading="lazy" alt="Blood Donation, with a red blood drop"><h3>रक्तदान कार्यक्रम</h3><p>दौडसँगै समुदायप्रतिको उत्तरदायित्व निभाउँदै रक्तदान कार्यक्रममा सहभागी बन्नुहोस्। शनिबार, मङ्सिर १२ गते, बिहान ८ – दिउँसो १२ बजे।<br><b>सम्पर्क (RSVP):</b> श्री रत्न ब्यञ्जनकार, ९८४१२५४७६१</p></div>
-        <div class="item"><img class="media" src="art1.jpeg" width="940" height="788" loading="lazy" alt="Art Exhibition: pencil drawings of a cupcake, hands with butterflies, and a hair bow"><h3>कला प्रदर्शनी</h3><p><strong>द प्रेसियस आर्ट्स (The Precious Arts)</strong>द्वारा संयोजित, स्थानीय कला र संस्कृति झल्काउने विशेष कला प्रदर्शनीको अवलोकन गर्नुहोस्।</p></div>
-        <div class="item"><img class="media" src="music1.jpeg" width="940" height="788" loading="lazy" alt="Live Music, with an illustrated sitar"><h3>प्रत्यक्ष साङ्गीतिक प्रस्तुति</h3><p><strong>चिकंबही, च्यासल</strong>मा <strong>कान्ता दब दब (Kanta dAb dAb)</strong> र <strong>फ्लुट नोट्स (Flute Notes)</strong>को विशेष लाइभ प्रस्तुतिमा झुम्नुहोस्।</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blood" id="blood-ne">
-    <div class="wrap">
-      <h2>रक्तदान गरौँ, जीवन बचाऔँ!</h2>
-      <p class="lead">गल्ली दौडको अघिल्लो दिन हिमालयन रनिङ क्लब (HRC) ले <strong>नेपाल रेडक्रस सोसाइटी, ललितपुर रक्त सञ्चार सेवा</strong>सँग मिलेर जीवन बचाउने कार्यक्रम आयोजना गर्दैछ। नायक बन्नुहोस् — आजै रक्तदान गर्नुहोस्।</p>
-      <div class="facts">
-        <div class="fact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-          <div><b>२०८३ मङ्सिर १२ गते, शनिबार</b><span>२८ नोभेम्बर २०२६</span></div>
-        </div>
-        <div class="fact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <div><b>बिहान ८ – दिउँसो १२ बजे</b><span>दौडको अघिल्लो दिन</span></div>
-        </div>
-        <div class="fact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <div><b>च्यासल टोल</b><span>गल्ली दौड स्थल · <a href="https://shorturl.at/m3DP5" target="_blank" rel="noopener">स्थान</a></span></div>
+<section>
+  <div class="wrap">
+    <h2><span data-only="en">Last month in Patan</span><span data-only="ne" lang="ne" hidden>गत महिना पाटनमा</span></h2>
+    <article class="race-card">
+      <a class="race-img" href="galli-run-2026/"><img src="galli-run-2026/galli-run-2026-poster.webp" width="2000" height="1000" loading="lazy" alt="Galli Run 2026 poster"></a>
+      <div class="race-body">
+        <p class="done-badge">✓ <span data-only="en">Completed</span><span data-only="ne" lang="ne" hidden>सम्पन्न</span></p>
+        <h3><span data-only="en">Galli Run 2026</span><span data-only="ne" lang="ne" hidden>गल्ली दौड २०२६</span></h3>
+        <p><span data-only="en">Thank you for making our run through the heritage gallis of Patan such a success. Photos and stories coming soon!</span><span data-only="ne" lang="ne" hidden>पाटनका सम्पदा गल्लीहरूमा भएको दौडलाई सफल बनाउनुभएकोमा धन्यवाद। तस्बिर र अनुभवहरू छिट्टै आउँदैछन्!</span></p>
+        <div class="race-links">
+          <a class="heritage-link" href="galli-run-2026/"><span data-only="en">See Galli Run 2026 →</span><span data-only="ne" lang="ne" hidden>गल्ली दौड २०२६ हेर्नुहोस् →</span></a>
+          <a class="heritage-link" href="past-races/"><span data-only="en">All past races →</span><span data-only="ne" lang="ne" hidden>सबै विगतका दौडहरू →</span></a>
         </div>
       </div>
-      <ul class="perks">
-        <li>प्रमाणपत्र र रिफ्रेसमेन्ट उपलब्ध गराइनेछ।</li>
-        <li><b>सम्पर्क (RSVP):</b> श्री रत्न ब्यञ्जनकार, ब्लड बैंक इन्चार्ज · ९८४१२५४७६१</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>आफ्नो प्याकेज छान्नुहोस्</h2>
-      <div class="last-call when-open">
-        <img src="last-call.png" width="635" height="535" alt="Last Call to Join the Run. Registration closes Saturday, 28 Nov, 2:00 PM">
-        <p><b>अन्तिम मौका!</b> दर्ता <b>शनिबार, मङ्सिर १२ गते (२८ नोभेम्बर) दिउँसो २:०० बजे</b> बन्द हुन्छ।</p>
-      </div>
-      <p class="reg-closed when-closed" hidden>दर्ता बन्द भइसकेको छ।</p>
-      <div class="tickets">
-        <div class="ticket best">
-          <span class="badge">पूर्ण प्याकेज</span>
-          <div class="price"><small>रु.</small> २,५००</div>
-          <p class="what"><strong>पूर्ण प्याकेज (दौड + भोज + सङ्गीत)</strong><small>करिब ८.५ कि.मी. गल्ली दौड सहभागिता, फिनिसर मेडल, आधिकारिक टि–सर्ट, रिफ्रेसमेन्ट, नेवारी भोज, कला प्रदर्शनी र लाइभ कन्सर्ट प्रवेश</small></p>
-        </div>
-        <div class="ticket">
-          <div class="price"><small>रु.</small> १,५००</div>
-          <p class="what"><strong>संस्कृति तथा सङ्गीत प्याकेज (भोज + सङ्गीत)</strong><small>चिकंबही, च्यासलमा आयोजित नेवारी भोज, कला प्रदर्शनी र लाइभ साङ्गीतिक प्रस्तुति प्रवेश (दौडमा सहभागी नहुनेहरूका लागि)</small></p>
-        </div>
-        <div class="ticket">
-          <div class="price"><small>रु.</small> १,०००</div>
-          <p class="what"><strong>धावक प्याकेज (दौड मात्र)</strong><small>करिब ८.५ कि.मी. गल्ली दौड सहभागिता, फिनिसर मेडल, आधिकारिक टि–सर्ट र रिफ्रेसमेन्ट</small></p>
-        </div>
-      </div>
-      <div class="after-tickets">
-        <a class="btn big" href="https://docs.google.com/forms/d/e/1FAIpQLSdPWwAnvQ1sj2Uc_uJWBFY7emI85r5O5_gUUrW-jGQ59wdAfA/viewform" target="_blank" rel="noopener">अनलाइन दर्ता फारम</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <h2>आयोजक र प्रस्तुति</h2>
-      <ul class="org">
-        <li><b>आयोजक:</b> हिमालयन रनिङ क्लब (<em>द हल्का रनर्स २०८१</em>)</li>
-        <li><b>साङ्गीतिक प्रस्तुति:</b> कान्ता दब दब (Kanta dAb dAb) • फ्लुट नोट्स (Flute Notes)</li>
-        <li><b>कला प्रदर्शनी सहकार्य:</b> द प्रेसियस आर्ट्स (The Precious Arts)</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="faq">
-    <div class="wrap">
-      <h2>प्रायः सोधिने प्रश्नहरू</h2>
-      <details open>
-        <summary>दौड कहाँबाट सुरु हुन्छ?</summary>
-        <p>दौड २०८३ मङ्सिर १३ गते (२९ नोभेम्बर २०२६), आइतबार दिउँसो <strong>३:०० बजे</strong> <strong>च्यासल टोल, पाटन, ललितपुर</strong>बाट सुरु हुनेछ।</p>
-      </details>
-      <details>
-        <summary>नेवारी भोज र कन्सर्ट कहाँ आयोजना हुनेछ?</summary>
-        <p>दौडपछिको नेवारी भोज, कला प्रदर्शनी र लाइभ कन्सर्ट <strong>चिकंबही, च्यासल</strong>मा हुनेछ।</p>
-      </details>
-      <details>
-        <summary>के दौडमा सहभागी नभई भोज र कन्सर्टमा मात्र आउन मिल्छ?</summary>
-        <p>मिल्छ। परिवारजन तथा साथीहरूले <strong>रु. १,५०० को (भोज + सङ्गीत)</strong> प्याकेज लिएर नेवारी भोज, कला प्रदर्शनी र लाइभ कन्सर्टमा सहभागी हुन सक्नुहुनेछ।</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="wrap">
-      <h2>पाटनमा भेटौँ!</h2>
-      <a class="btn big" href="https://docs.google.com/forms/d/e/1FAIpQLSdPWwAnvQ1sj2Uc_uJWBFY7emI85r5O5_gUUrW-jGQ59wdAfA/viewform" target="_blank" rel="noopener">अहिले दर्ता गर्नुहोस्</a>
-    </div>
-  </section>
-</main>
+    </article>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
@@ -558,109 +170,20 @@
 </footer>
 
 <script>
+  // "N days to go", counted in whole calendar days in Nepal time (drops at midnight in Kathmandu).
   (function () {
-    var TITLES = {
-      en: 'Galli Run 2026 · Himalayan Running Club',
-      ne: 'गल्ली दौड २०२६ · हिमालयन रनिङ क्लब'
-    };
-
-    function toNepaliDigits(s) {
-      return String(s).replace(/[0-9]/g, function (d) { return '०१२३४५६७८९'[d]; });
-    }
-
-    // "N days to go" line in each language; hidden on/after race day.
-    // Whole calendar days until race day, counted in Nepal time so the number
-    // drops at midnight in Kathmandu for every visitor, wherever they are.
-    function daysUntilRace(now) {
-      var ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu', year: 'numeric', month: '2-digit', day: '2-digit' })
-        .format(now).split('-').map(Number);
-      return Math.round((Date.UTC(2026, 10, 29) - Date.UTC(ymd[0], ymd[1] - 1, ymd[2])) / 86400000);
-    }
-    // Registration deadline: Sat 28 Nov 2026, 2:00 PM Nepal time. After it, the page
-    // switches the last-call banner and box to "closed" (also live if the page is open at 2 PM).
-    var REG_CLOSES = new Date('2026-11-28T14:00:00+05:45');
-    function applyRegistrationState() {
-      if (new Date() < REG_CLOSES) return false;
-      document.querySelectorAll('.when-open').forEach(function (el) { el.hidden = true; });
-      document.querySelectorAll('.when-closed').forEach(function (el) { el.hidden = false; });
-      var banner = document.getElementById('closing');
-      banner.removeAttribute('href');
-      banner.classList.add('is-closed');
-      // Disable every Register button: no link to the form, greyed out, "closed" label.
-      document.querySelectorAll('a.btn[href*="docs.google.com/forms"]').forEach(function (btn) {
-        btn.removeAttribute('href');
-        btn.removeAttribute('target');
-        btn.setAttribute('aria-disabled', 'true');
-        btn.classList.add('is-disabled');
-        var inHeader = !!btn.closest('.top');
-        var parts = btn.querySelectorAll('[data-only]');
-        if (parts.length) {
-          parts.forEach(function (p) {
-            p.textContent = p.getAttribute('data-only') === 'ne' ? 'दर्ता बन्द' : (inHeader ? 'Closed' : 'Registration closed');
-          });
-        } else {
-          btn.textContent = btn.closest('[lang="ne"]') ? 'दर्ता बन्द भइसक्यो' : 'Registration closed';
-        }
-      });
-      return true;
-    }
-    if (!applyRegistrationState()) {
-      setTimeout(applyRegistrationState, Math.min(REG_CLOSES - new Date() + 1000, 2147483647));
-    }
-
-    var days = daysUntilRace(new Date());
-    var en = document.querySelector('[data-countdown="en"]');
-    var ne = document.querySelector('[data-countdown="ne"]');
-    if (days > 1) {
-      en.textContent = 'Approx. 8.5 km through the gallis of Patan · ' + days + ' days to go';
-      ne.textContent = 'दौडमा ' + toNepaliDigits(days) + ' दिन बाँकी';
-      ne.hidden = false;
-    } else if (days === 1) {
-      en.textContent = 'Approx. 8.5 km through the gallis of Patan · Tomorrow!';
-      ne.textContent = 'दौड भोलि!';
-      ne.hidden = false;
-    } else if (days === 0) {
-      en.textContent = 'Approx. 8.5 km through the gallis of Patan · Race day — today!';
-      ne.textContent = 'दौड आज!';
-      ne.hidden = false;
-    }
-
-    function setLang(lang, remember) {
-      if (lang !== 'ne') lang = 'en';
-      document.documentElement.lang = lang;
-      document.title = TITLES[lang];
-      document.querySelectorAll('[data-only]').forEach(function (el) {
-        el.hidden = el.getAttribute('data-only') !== lang;
-      });
-      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
-      });
-      if (remember) { try { localStorage.setItem('hrc-lang', lang); } catch (e) {} }
-    }
-
-    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        setLang(b.getAttribute('data-set-lang'), true);
-        window.scrollTo({ top: 0 });
-      });
-    });
-
-    // ?lang=ne in the link wins (for sharing a Nepali link), then the visitor's last choice.
-    var fromUrl = new URLSearchParams(location.search).get('lang');
-    var saved = null;
-    try { saved = localStorage.getItem('hrc-lang'); } catch (e) {}
-    setLang(fromUrl || saved || 'en', false);
-
-    // A #section link can't scroll on load while its language block is still hidden, so scroll now.
-    if (location.hash.length > 1) {
-      var target = document.getElementById(location.hash.slice(1));
-      if (target && target.offsetParent) {
-        target.scrollIntoView();
-        // Again once images and fonts above it have loaded and shifted the layout.
-        window.addEventListener('load', function () { target.scrollIntoView(); });
-      }
-    }
+    var RACE = Date.UTC(2027, 0, 2);
+    var ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .format(new Date()).split('-').map(Number);
+    var days = Math.round((RACE - Date.UTC(ymd[0], ymd[1] - 1, ymd[2])) / 86400000);
+    var ne = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '०१२३४५६७८९'[d]; }); };
+    var en = document.querySelector('[data-countdown="en"]'), np = document.querySelector('[data-countdown="ne"]');
+    if (days > 1) { en.textContent = days + ' days to go'; np.textContent = 'दौडमा ' + ne(days) + ' दिन बाँकी'; }
+    else if (days === 1) { en.textContent = 'Tomorrow!'; np.textContent = 'दौड भोलि!'; }
+    else if (days === 0) { en.textContent = 'Race day — today!'; np.textContent = 'दौड आज!'; }
+    else { en.hidden = np.hidden = true; }
   })();
 </script>
+<script src="assets/lang.js"></script>
 </body>
 </html>
