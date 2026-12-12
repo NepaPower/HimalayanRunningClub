@@ -302,3 +302,28 @@
   .counter .tile > span { color: #5b5f8f; }
   .counter .tile:first-child { background: #fdeef0; color: #c8102e; border-color: #f6d3d9; box-shadow: none; }
   .counter .tile:first-child > span { color: #a35060; }
+
+  /* The Runners Guru promo (its own brand colours, so it reads as a separate product) */
+  .trg-wrap { padding: 8px 0 40px; }
+  .trg-card { display: flex; align-items: center; gap: 20px; text-decoration: none; background: #1b2820; color: #eef3ea; border-radius: 16px; padding: 20px 24px; box-shadow: 0 8px 22px rgba(20, 40, 25, .18); }
+  .trg-card:hover .trg-btn { background: #d4ecc6; }
+  .trg-icon { flex: none; width: 64px; height: 64px; border-radius: 14px; }
+  .trg-body { flex: 1; min-width: 0; }
+  .trg-body p { margin: 0; }
+  .trg-from { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #9fcf8a; }
+  .trg-head { font-size: clamp(20px, 2.4vw, 24px); font-weight: 800; color: #fff; margin-top: 2px !important; }
+  .trg-text { font-size: 17px; color: #cfdcc8; margin-top: 2px !important; }
+  .trg-btn { flex: none; background: #bfe3ab; color: #14301b; font-weight: 800; border-radius: 999px; padding: 11px 20px; white-space: nowrap; transition: background .15s ease; }
+  .trg-foot { margin: 0 0 12px; }
+  .trg-foot a { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; text-decoration: none; }
+  .trg-foot a:hover { color: var(--indigo); text-decoration: underline; }
+  .trg-foot img { width: 20px; height: 20px; border-radius: 5px; }
+  @media (max-width: 760px) {
+    .trg-card { flex-wrap: wrap; padding: 18px; gap: 14px; }
+    .trg-icon { width: 52px; height: 52px; }
+    .trg-btn { width: 100%; text-align: center; }
+  }
+
+  /* Runners Guru promo as a full-width band, same width as the red "Wear your Dhaka Topi" band */
+  .trg-band { background: #1b2820; padding: 26px 0; }
+  .trg-band .trg-card { background: none; box-shadow: none; border-radius: 0; padding: 0; }
