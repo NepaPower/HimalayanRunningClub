@@ -447,3 +447,41 @@
   .lb-cta:hover, .lb-cta:focus-visible { background: #3c7342; outline: none; }
   .lb-cta[hidden] { display: none; }
   .lb-cta { padding: .42em 1.1em; }
+
+  /* Eye-catching "FREE plan" pill in the tab row (overrides the earlier dark-green pill) */
+  .tabs a.tab-trg {
+    background: linear-gradient(135deg, #ffcf6b 0%, var(--saffron) 45%, var(--sunset) 100%);
+    color: #3b1300; font-weight: 800; font-size: 15px; padding: 6px 14px 6px 6px;
+    box-shadow: 0 3px 10px rgba(232, 97, 28, .35);
+  }
+  .tabs a.tab-trg:hover { background: linear-gradient(135deg, #ffd884 0%, #ffb636 45%, #f0702c 100%); color: #2a0e00; }
+  .tabs a.tab-trg img { border-radius: 50%; }
+  .tab-trg .free { display: inline-block; background: #fff; color: #c8102e; border-radius: 999px; padding: 0 7px; margin: 0 1px; font-weight: 900; letter-spacing: .02em; }
+  .tab-trg .long { display: inline; }
+  .tab-trg .mid, .tab-trg .short { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tabs a.tab-trg { animation: trg-glow 2.4s ease-in-out infinite; }
+    @keyframes trg-glow { 50% { box-shadow: 0 3px 18px rgba(232, 97, 28, .65); } }
+  }
+  @media (max-width: 1000px) {
+    .tab-trg .long { display: none; }
+    .tab-trg .mid { display: inline; }
+  }
+  @media (max-width: 640px) {
+    .tab-trg .mid { display: none; }
+    .tab-trg .short { display: inline; }
+  }
+  /* Phones: the FREE-plan pill gets its own full-width row under the tabs */
+  @media (max-width: 640px) {
+    .tabs .wrap { flex-wrap: wrap; overflow: visible; }
+    .tabs a.tab-trg { flex-basis: 100%; justify-content: center; margin: 2px 0 10px; padding: 7px 12px; font-size: 14px; }
+    .tab-trg .short { display: none; }
+    .tab-trg .mid { display: inline; }
+  }
+  /* FREE-plan pill: bigger semi-bold text and a bigger FREE badge */
+  .tabs a.tab-trg { font-size: 17px; font-weight: 600; padding: 7px 16px 7px 7px; gap: 9px; }
+  .tabs a.tab-trg img { width: 26px; height: 26px; }
+  .tab-trg .free { font-size: 1.12em; font-weight: 900; padding: 2px 11px; margin: 0 2px; box-shadow: 0 1px 4px rgba(120, 30, 0, .25); }
+  @media (max-width: 640px) {
+    .tabs a.tab-trg { font-size: 15.5px; padding: 8px 12px; }
+  }
