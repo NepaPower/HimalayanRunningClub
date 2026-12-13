@@ -31,6 +31,15 @@
   try { saved = localStorage.getItem('hrc-lang'); } catch (e) {}
   setLang(fromUrl || saved || 'en', false);
 
+  // Fresh visits (a link from Facebook, WhatsApp, a typed address) always start at the top:
+  // some in-app browsers otherwise restore the visitor's old scroll position from a previous visit.
+  // The back button still returns people to where they were.
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  if (location.hash.length <= 1 && nav.type !== 'back_forward') {
+    window.scrollTo(0, 0);
+    window.addEventListener('load', function () { if (location.hash.length <= 1) window.scrollTo(0, 0); });
+  }
+
   // A #section link can't scroll on load while its language block is still hidden, so scroll now,
   // and again once images and fonts above it have loaded and shifted the layout.
   if (location.hash.length > 1) {
