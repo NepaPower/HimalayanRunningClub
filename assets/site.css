@@ -490,3 +490,23 @@
   .reg-live { border-style: solid; background: #fff3dc; }
   .reg-live .reg-btn { margin: 4px 0 14px; }
   .reg-live .reg-follow { margin: 0 0 8px; font-size: 15px; }
+
+  /* Home: the two QR codes (register + WhatsApp community) */
+  .qr-section { background: #fff3dc; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 36px 0 40px; scroll-margin-top: 80px; }
+  .qr-section h2 { text-align: center; }
+  .qr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 900px; margin: 0 auto; }
+  .qr-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; box-shadow: 0 6px 18px rgba(120, 70, 0, .08); }
+  .qr-card img { width: 100%; max-width: 360px; height: auto; border-radius: 10px; }
+  .qr-what { margin: 12px 0 14px; font-weight: 700; color: var(--ink); font-size: 17px; }
+  .qr-card .btn { margin-top: auto; }
+  @media (max-width: 700px) {
+    .qr-grid { grid-template-columns: 1fr; gap: 18px; }
+    .qr-card img { max-width: 300px; }
+  }
+  .qr-section h2 { margin-bottom: 4px; }
+  .qr-tagline { text-align: center; margin: 0 0 20px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--indigo); font-size: 15px; }
+  .qr-card h3 { margin: 2px 0 12px; font-size: 20px; color: #b3121a; text-transform: uppercase; letter-spacing: .03em; }
+  [lang="ne"] .qr-card h3 { text-transform: none; letter-spacing: 0; }
+  .qr-card img { max-width: 300px; border-radius: 6px; }
+  .qr-what { font-weight: 600; color: var(--muted); font-size: 16px; }
+  @media (min-width: 701px) { .qr-card h3 { min-height: 2.6em; display: flex; align-items: center; justify-content: center; } }
