@@ -485,3 +485,8 @@
   @media (max-width: 640px) {
     .tabs a.tab-trg { font-size: 15.5px; padding: 8px 12px; }
   }
+
+  /* Topi home: registration is live */
+  .reg-live { border-style: solid; background: #fff3dc; }
+  .reg-live .reg-btn { margin: 4px 0 14px; }
+  .reg-live .reg-follow { margin: 0 0 8px; font-size: 15px; }
