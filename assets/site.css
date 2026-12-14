@@ -510,3 +510,15 @@
   .qr-card img { max-width: 300px; border-radius: 6px; }
   .qr-what { font-weight: 600; color: var(--muted); font-size: 16px; }
   @media (min-width: 701px) { .qr-card h3 { min-height: 2.6em; display: flex; align-items: center; justify-content: center; } }
+
+  /* Runners Guru band: bigger text */
+  .trg-band .trg-from { font-size: 15px; }
+  .trg-band .trg-head { font-size: clamp(22px, 2.8vw, 30px); }
+  .trg-band .trg-text { font-size: clamp(17px, 1.9vw, 20px); }
+  .trg-band .trg-btn { font-size: 19px; padding: 13px 24px; }
+  .trg-band .trg-icon { width: 76px; height: 76px; }
+  .trg-band .trg-more summary { font-size: 18px; padding: 8px 18px; }
+  @media (max-width: 760px) {
+    .trg-band .trg-icon { width: 58px; height: 58px; }
+    .trg-band .trg-btn { font-size: 18px; }
+  }
