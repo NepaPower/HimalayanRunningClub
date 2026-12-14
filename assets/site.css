@@ -522,3 +522,49 @@
     .trg-band .trg-icon { width: 58px; height: 58px; }
     .trg-band .trg-btn { font-size: 18px; }
   }
+
+  /* FREE-plan bar: bigger and more visible */
+  .tabs a.tab-trg {
+    font-size: 19px; font-weight: 700; color: #2a0c00;
+    padding: 9px 20px 9px 9px; gap: 10px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px rgba(232, 97, 28, .45), 0 4px 16px rgba(232, 97, 28, .45);
+  }
+  .tabs a.tab-trg img { width: 30px; height: 30px; }
+  .tab-trg .free { font-size: 1.1em; padding: 2px 12px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tabs a.tab-trg { animation: trg-glow2 2.2s ease-in-out infinite; }
+    @keyframes trg-glow2 {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(232, 97, 28, .45), 0 4px 16px rgba(232, 97, 28, .45); }
+      50% { box-shadow: 0 0 0 4px rgba(232, 97, 28, .30), 0 6px 26px rgba(232, 97, 28, .75); }
+    }
+  }
+  .tabs .wrap { padding-top: 6px; padding-bottom: 6px; }
+  @media (max-width: 640px) {
+    .tabs a.tab-trg { font-size: 17px; padding: 9px 14px; }
+    .tabs a.tab-trg img { width: 26px; height: 26px; }
+  }
+  /* Bar gets its own full-width row from tablet size down; one line on phones */
+  .tabs a.tab-trg { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .tabs .wrap { flex-wrap: wrap; overflow: visible; }
+    .tabs a.tab-trg { flex-basis: 100%; justify-content: center; margin: 2px 0 10px; font-size: 18px; padding: 9px 14px; }
+    .tab-trg .long, .tab-trg .short { display: none; }
+    .tab-trg .mid { display: inline; }
+  }
+  @media (max-width: 480px) {
+    .tabs a.tab-trg { font-size: 15px; padding: 8px 10px; gap: 7px; }
+    .tabs a.tab-trg img { width: 24px; height: 24px; }
+    .tab-trg .free { padding: 1px 9px; }
+  }
+  @media (max-width: 360px) {
+    .tabs a.tab-trg { font-size: 13.5px; padding: 7px 8px; gap: 5px; }
+    .tabs a.tab-trg img { width: 20px; height: 20px; }
+    .tab-trg .free { padding: 1px 7px; }
+  }
+  @media (max-width: 360px) {
+    .qr-card { padding: 14px 12px 16px; }
+    .qr-card img { max-width: 100%; }
+    .btn, .btn.big { white-space: normal; text-align: center; }
+    .btn.big { font-size: 18px; padding: 12px 22px; }
+  }
