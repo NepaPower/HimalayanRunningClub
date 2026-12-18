@@ -636,3 +636,20 @@
   .train-kicker { gap: 12px; font-size: 18px; margin-bottom: 14px; }
   .train-kicker img { width: 56px; height: 56px; border-radius: 13px; }
   @media (max-width: 760px) { .train-kicker { font-size: 16px; } .train-kicker img { width: 46px; height: 46px; border-radius: 11px; } }
+
+  /* "Train FREE" tab in The Runners Guru colours (dark green + light green) */
+  .tabs a.tab-train {
+    background: linear-gradient(135deg, #2f5d34 0%, #1b2820 100%);
+    color: #d4ecc6; border-color: #bfe3ab;
+    box-shadow: 0 0 0 2px rgba(47, 93, 52, .35), 0 3px 12px rgba(47, 93, 52, .35);
+  }
+  .tabs a.tab-train:hover { background: linear-gradient(135deg, #3c7342 0%, #24382b 100%); color: #fff; }
+  .tabs a.tab-train[aria-current="page"] { outline-color: #2f5d34; }
+  .tab-train .free { background: #bfe3ab; color: #14301b; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tabs a.tab-train { animation: train-glow-green 2.2s ease-in-out infinite; }
+    @keyframes train-glow-green {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(47, 93, 52, .35), 0 3px 12px rgba(47, 93, 52, .35); }
+      50% { box-shadow: 0 0 0 4px rgba(95, 160, 85, .30), 0 5px 22px rgba(95, 160, 85, .60); }
+    }
+  }
