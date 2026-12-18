@@ -654,3 +654,23 @@
     .tabs a.tab-train { font-size: 13px; }
     .tab-train .tt-sub { font-size: 8.5px; }
   }
+
+  /* Home: entry fee & what you get */
+  .perks { padding: 40px 0 44px; scroll-margin-top: 80px; }
+  .perks h2 { text-align: center; margin-bottom: 4px; }
+  .perks-lead { text-align: center; color: #b3261e; font-weight: 800; font-size: 19px; margin: 0 0 22px; }
+  .perks-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; max-width: 1060px; margin: 0 auto; }
+  .perks-img img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 6px 22px rgba(0,0,0,.12); display: block; }
+  .price-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+  .price-card { background: #fff; border: 2px solid var(--saffron); border-radius: 14px; padding: 14px 12px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+  .pc-dist { font-weight: 800; font-size: 18px; color: var(--indigo); }
+  .pc-fee { font-weight: 900; font-size: 30px; color: #c8102e; line-height: 1.1; }
+  .perks-list { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; font-size: 17px; }
+  .perks-list b { color: var(--indigo); }
+  .route-note { background: #fff3dc; border-left: 4px solid var(--saffron); border-radius: 8px; padding: 10px 14px; font-weight: 700; margin: 0 0 18px; }
+  @media (max-width: 860px) {
+    .perks-grid { grid-template-columns: 1fr; gap: 22px; }
+    .perks-info { text-align: left; }
+    .perks-info .btn.big { display: block; text-align: center; }
+  }
+  @media (max-width: 360px) { .pc-fee { font-size: 25px; } .pc-dist { font-size: 16px; } }
