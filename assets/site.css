@@ -676,3 +676,4 @@
   @media (max-width: 360px) { .pc-fee { font-size: 25px; } .pc-dist { font-size: 16px; } }
   /* Distance fact box: entry fees */
   .fact-fees em { font-style: normal; font-weight: 900; color: #c8102e; }
+  .race-hero .fact > div > span.fact-note { font-size: 15px; font-weight: 700; color: #b3261e; margin-top: 4px; }
