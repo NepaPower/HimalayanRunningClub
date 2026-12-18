@@ -674,3 +674,5 @@
     .perks-info .btn.big { display: block; text-align: center; }
   }
   @media (max-width: 360px) { .pc-fee { font-size: 25px; } .pc-dist { font-size: 16px; } }
+  /* Distance fact box: entry fees */
+  .fact-fees em { font-style: normal; font-weight: 900; color: #c8102e; }
