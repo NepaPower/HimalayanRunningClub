@@ -568,3 +568,59 @@
     .btn, .btn.big { white-space: normal; text-align: center; }
     .btn.big { font-size: 18px; padding: 12px 22px; }
   }
+
+  /* ---------- "Train FREE" tab (replaces the orange FREE-plan bar) ---------- */
+  .tabs .wrap { flex-wrap: nowrap; overflow-x: auto; }
+  .tabs a.tab-train {
+    display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 6px 6px;
+    padding: 6px 14px; border-radius: 999px; border: 2px solid #fff;
+    background: linear-gradient(135deg, #ffcf6b 0%, var(--saffron) 45%, var(--sunset) 100%);
+    color: #2a0c00; font-weight: 800;
+    box-shadow: 0 0 0 2px rgba(232, 97, 28, .4), 0 3px 12px rgba(232, 97, 28, .4);
+  }
+  .tabs a.tab-train:hover { color: #1a0800; background: linear-gradient(135deg, #ffd884 0%, #ffb636 45%, #f0702c 100%); }
+  .tabs a.tab-train[aria-current="page"] { border-bottom-color: #fff; outline: 3px solid var(--indigo); outline-offset: 2px; }
+  .tab-train .free { display: inline-block; background: #fff; color: #c8102e; border-radius: 999px; padding: 0 9px; font-weight: 900; font-size: .95em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tabs a.tab-train { animation: train-glow 2.2s ease-in-out infinite; }
+    @keyframes train-glow {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(232, 97, 28, .4), 0 3px 12px rgba(232, 97, 28, .4); }
+      50% { box-shadow: 0 0 0 4px rgba(232, 97, 28, .25), 0 5px 22px rgba(232, 97, 28, .7); }
+    }
+  }
+  @media (max-width: 420px) {
+    .tabs a.tab-train { padding: 5px 10px; gap: 4px; font-size: 14px; margin-left: 2px; }
+    .tab-train .free { padding: 0 6px; }
+  }
+
+  /* Home band: link to the Training page instead of the fold-out slides */
+  .trg-more-link { margin: 14px 0 0; }
+  .trg-more-link a { display: inline-block; font-weight: 800; font-size: 18px; color: #2f5d34; border: 1.5px solid #a9c4a1; border-radius: 999px; padding: 8px 18px; text-decoration: none; }
+  .trg-more-link a:hover { background: rgba(47, 93, 52, .07); }
+
+  /* ---------- Training page ---------- */
+  .train-hero { background: #eef3ea; border-bottom: 1px solid #dbe6d4; text-align: center; padding: 48px 0 44px; }
+  .train-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #3f7a37; font-size: 15px; }
+  .train-kicker img { width: 30px; height: 30px; border-radius: 8px; }
+  .train-hero h1 { font-family: var(--font-body); font-weight: 800; color: #16241f; font-size: clamp(34px, 5.5vw, 58px); line-height: 1.1; }
+  .train-hero .free-word { color: #c8102e; }
+  .train-sub { max-width: 720px; margin: 16px auto 24px; font-size: clamp(18px, 2vw, 21px); color: #3d4a40; }
+  .train-cta { background: #2f5d34; color: #fff; box-shadow: 0 3px 0 #1d3d22; font-size: 22px; padding: 15px 34px; }
+  .train-cta:hover { background: #3c7342; }
+  .train-note { margin: 12px 0 0; color: #5d6b5f; font-size: 15px; }
+  .train-feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .train-feat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .train-feat .tf-ic { font-size: 30px; line-height: 1; }
+  .train-feat h3 { margin: 10px 0 6px; font-size: 19px; color: var(--indigo); }
+  .train-feat p { margin: 0; color: var(--muted); font-size: 16px; }
+  .train-slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .train-slides a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid #d5e0cf; box-shadow: 0 4px 14px rgba(22, 36, 31, .06); cursor: zoom-in; }
+  .train-slides img { width: 100%; height: auto; display: block; transition: transform .2s ease; }
+  .train-slides a:hover img { transform: scale(1.02); }
+  .train-hint { margin: 10px 0 0; color: var(--muted); font-size: 15px; text-align: center; }
+  @media (max-width: 760px) {
+    .train-hero { padding: 34px 0 30px; }
+    .train-slides { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .train-slides a { scroll-snap-align: start; }
+    .train-cta { font-size: 19px; padding: 13px 26px; }
+  }
