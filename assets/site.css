@@ -624,3 +624,11 @@
     .train-slides a { scroll-snap-align: start; }
     .train-cta { font-size: 19px; padding: 13px 26px; }
   }
+
+  /* Training page: big, readable slides — two per row, last one centred; one per row on phones */
+  .train-slides { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 1060px; margin: 0 auto; }
+  .train-slides a:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 11px); }
+  @media (max-width: 760px) {
+    .train-slides { grid-auto-flow: row; grid-template-columns: 1fr; grid-auto-columns: auto; overflow: visible; scroll-snap-type: none; gap: 16px; }
+    .train-slides a:last-child:nth-child(odd) { width: 100%; }
+  }
