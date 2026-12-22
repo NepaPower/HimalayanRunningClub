@@ -682,3 +682,15 @@
   .reg-row .btn { margin: 0; }
   .route-chip { display: inline-block; background: #e8eefc; color: #1f2a6b; border: 1px solid #b9c6ef; border-radius: 10px; padding: 8px 12px; font-size: 15px; font-weight: 700; line-height: 1.3; max-width: 260px; }
   .reg-row + .reg-follow { margin-top: 14px; }
+
+  /* Home hero: "closing soon" image under the poster (after the details on phones) */
+  .closing-img { display: block; }
+  .closing-img img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 6px 22px rgba(0,0,0,.12); }
+  @media (min-width: 861px) {
+    .race-hero { grid-template-rows: auto auto 1fr; }
+    .race-hero > .race-kicker { grid-row: 1; }
+    .race-hero > .poster { grid-column: 1; grid-row: 2; }
+    .race-hero > .closing-img { grid-column: 1; grid-row: 3; }
+    .race-hero > .poster + div { grid-column: 2; grid-row: 2 / span 2; }
+  }
+  @media (max-width: 860px) { .closing-img { width: 100%; max-width: 420px; margin: 0 auto; } }
