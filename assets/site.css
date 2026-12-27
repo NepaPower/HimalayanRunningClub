@@ -769,3 +769,27 @@
   .lastcall .lc-days { display: inline-block; margin-top: 14px; background: #ffe08a; color: #a00c22; border-radius: 999px; padding: 4px 24px; font-size: 28px; font-weight: 800; line-height: 1.35; }
   .lastcall .lc-days[hidden] { display: none; }
   @media (max-width: 860px) { .lastcall .lc-days { font-size: 23px; margin-top: 10px; } }
+  /* Race name leads the panel; "Last call" steps down a size */
+  .lastcall .lc-race { font-family: "Libre Baskerville", Georgia, serif; font-size: 44px; font-weight: 700; line-height: 1.2; }
+  .lastcall .lc-info { font-size: 19px; font-weight: 700; margin: 4px auto 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.35); max-width: 720px; }
+  .lastcall h2 { font-size: 34px; }
+  @media (max-width: 860px) {
+    .lastcall .lc-race { font-size: 27px; }
+    .lastcall .lc-info { font-size: 16px; margin-bottom: 10px; padding-bottom: 10px; }
+    .lastcall h2 { font-size: 25px; }
+  }
+
+  /* Medal card in the red panel: right-hand side on wide screens, compact button under Register elsewhere */
+  .lastcall { position: relative; }
+  .medal-card { display: flex; align-items: center; gap: 12px; width: max-content; max-width: 100%; margin: 0 auto 14px; padding: 6px 20px 6px 6px; background: #12060c; border: 2px solid #ffe08a; border-radius: 14px; color: #fff; text-decoration: none; text-align: left; font-size: 16px; line-height: 1.3; }
+  .medal-card:hover { background: #2a0d18; }
+  .mc-pic { position: relative; display: block; flex: none; width: 84px; height: 58px; border-radius: 9px; overflow: hidden; }
+  .mc-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 76%; }
+  .mc-pic svg { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%); opacity: .94; }
+  .mc-text b { display: block; font-size: 18px; color: #ffe08a; }
+  .when-closed .medal-card { margin-top: 14px; }
+  @media (min-width: 1200px) {
+    .when-open .medal-card { position: absolute; top: 50%; right: max(26px, calc(50% - 690px)); transform: translateY(-50%); display: block; width: 186px; margin: 0; padding: 8px 8px 12px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+    .when-open .mc-pic { width: 100%; height: 270px; margin-bottom: 10px; }
+    .when-open .mc-pic svg { width: 58px; height: 58px; top: 26%; }
+  }
