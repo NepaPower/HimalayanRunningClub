@@ -47,7 +47,15 @@
     if (target && target.offsetParent) {
       // Jump instantly on page load (smooth scrolling here can be skipped or interrupted by late-loading images).
       target.scrollIntoView({ behavior: 'instant' });
-      window.addEventListener('load', function () { target.scrollIntoView({ behavior: 'instant' }); });
+      var jump = function () { if (!done) target.scrollIntoView({ behavior: 'instant' }); };
+      var done = false, stop = function () { done = true; };
+      window.addEventListener('load', function () { jump(); setTimeout(stop, 4000); });
+      // Until the page settles, stay on the section when content above it changes height.
+      // The visitor's first touch, scroll or key press ends this.
+      if ('ResizeObserver' in window) new ResizeObserver(jump).observe(document.body);
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) {
+        window.addEventListener(e, stop, { passive: true, once: true });
+      });
     }
   }
 })();
