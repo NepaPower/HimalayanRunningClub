@@ -719,3 +719,53 @@
   .collab-talk b { display: block; font-size: 20px; line-height: 1.35; color: var(--indigo); margin-bottom: 12px; }
   .collab-talk .social { justify-content: center; flex-wrap: wrap; margin: 0; }
   @media (max-width: 860px) { .collab { grid-template-columns: 1fr; gap: 18px; padding: 18px; } .collab h3 { font-size: 23px; } }
+
+  /* Home: medal reveal video */
+  .medal { background: linear-gradient(90deg, #3d0710 0%, #12060c 50%, #071a45 100%); color: #fff; padding: 40px 0; scroll-margin-top: 80px; }
+  .medal-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: center; max-width: 940px; }
+  .medal-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #000; box-shadow: 0 10px 34px rgba(0,0,0,.5); }
+  .medal-text h2 { color: #fff; font-size: 34px; line-height: 1.3; margin: 6px 0 16px; text-align: left; }
+  .medal-text p { color: #f1e9ea; font-size: 20px; line-height: 1.6; margin: 0 0 14px; }
+  .medal-text .medal-tag { color: #ffc65c; font-size: 16px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
+  .medal-text .medal-tag [lang="ne"] { letter-spacing: 0; font-size: 18px; }
+  .medal-text .medal-end { color: #ffc65c; font-weight: 700; margin-bottom: 22px; }
+  @media (max-width: 860px) {
+    .medal { padding: 30px 0; }
+    .medal-grid { grid-template-columns: 1fr; gap: 22px; }
+    .medal-video { max-width: 290px; margin: 0 auto; }
+    .medal-text, .medal-text h2 { text-align: center; }
+    .medal-text h2 { font-size: 25px; }
+    .medal-text p { font-size: 18px; }
+  }
+
+  /* Home: last call to register (front and centre), and the closed state */
+  .when-closed { display: none; }
+  .reg-closed .when-open { display: none !important; }
+  .reg-closed .when-closed { display: block; }
+  .btn.reg-off { background: #8a8a92 !important; color: #fff !important; box-shadow: none !important; cursor: default; }
+  .lastcall { background: #c8102e; color: #fff; text-align: center; padding: 26px 0 28px; }
+  .lastcall h2 { color: #fff; font-size: 44px; line-height: 1.2; margin: 2px 0 6px; }
+  .lastcall p { color: #fff; margin: 0; }
+  .lastcall .lc-tag { font-size: 20px; font-weight: 700; color: #ffe08a; }
+  .lastcall .lc-when { font-size: 22px; line-height: 1.45; }
+  .lastcall .lc-when b { color: #ffe08a; }
+  .lc-clock { display: flex; justify-content: center; gap: 12px; margin: 16px 0; }
+  .lc-clock[hidden] { display: none; }
+  .lc-clock > div { background: #fff; color: #5b1020; border-radius: 12px; min-width: 104px; padding: 8px 10px; font-size: 15px; font-weight: 700; }
+  .lc-clock b { display: block; font-size: 42px; line-height: 1.15; color: #c8102e; font-variant-numeric: tabular-nums; }
+  .lastcall .btn.big { margin: 2px 0 14px; font-size: 21px; }
+  .lastcall .lc-copy { font-size: 18px; }
+  .lastcall .lc-end { font-size: 20px; font-weight: 800; color: #ffe08a; margin-top: 4px; }
+  @media (max-width: 860px) {
+    .lastcall { padding: 18px 0 20px; }
+    .lastcall h2 { font-size: 31px; }
+    .lastcall .lc-tag { font-size: 17px; }
+    .lastcall .lc-when { font-size: 18px; }
+    .lc-clock { gap: 8px; margin: 12px 0; }
+    .lc-clock > div { min-width: 84px; padding: 6px; font-size: 14px; }
+    .lc-clock b { font-size: 32px; }
+    .lastcall .lc-copy { font-size: 16px; }
+  }
+  .lastcall .lc-days { display: inline-block; margin-top: 14px; background: #ffe08a; color: #a00c22; border-radius: 999px; padding: 4px 24px; font-size: 28px; font-weight: 800; line-height: 1.35; }
+  .lastcall .lc-days[hidden] { display: none; }
+  @media (max-width: 860px) { .lastcall .lc-days { font-size: 23px; margin-top: 10px; } }
