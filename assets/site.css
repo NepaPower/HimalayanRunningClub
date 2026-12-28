@@ -796,14 +796,21 @@
   .lastcall .lc-copy { max-width: 740px; margin: 0 auto; line-height: 1.5; }
   .lastcall .lc-final { font-weight: 800; margin-top: 6px; }
 
-  /* Pictures page placeholder */
-  .pics-soon { text-align: center; max-width: 640px; margin: 8px auto 56px; padding: 36px 24px; background: var(--card); border: 2px dashed var(--saffron); border-radius: 18px; }
-  .pics-soon .ps-icon { font-size: 46px; line-height: 1; margin: 0 0 10px; }
-  .pics-soon h2 { margin: 0 0 8px; }
-  .pics-soon p { font-size: 18px; margin: 0 0 18px; }
+  /* Moments gallery: rows of photos that keep their own shape */
+  .moments { display: flex; flex-wrap: wrap; gap: 8px; --h: 250px; margin-bottom: 34px; }
+  .moments::after { content: ""; flex: 12 1 0; }
+  .moments a { flex: var(--r) 1 calc(var(--r) * var(--h)); max-width: calc(var(--r) * var(--h) * 1.6); border-radius: 10px; overflow: hidden; background: #e9e2d3; }
+  .moments img { display: block; width: 100%; height: 100%; aspect-ratio: var(--r); object-fit: cover; transition: transform .2s ease; }
+  .moments a:hover img { transform: scale(1.03); }
+  .moments a:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+  .moments-h { margin: 0 0 14px; }
+  .moments-more { text-align: center; margin: 18px 0 0; }
+  @media (max-width: 560px) { .moments { --h: 180px; gap: 6px; } .moments a { max-width: none; } }
   /* Four tabs: on phones the Train FREE pill gets its own row */
   @media (max-width: 560px) {
     .tabs .wrap { flex-wrap: wrap; overflow: visible; }
     .tabs a.tab-train { flex-basis: 100%; margin: 2px 0 6px; }
   }
   #memories { scroll-margin-top: 76px; }
+  .moments-credit { font-size: 18px; margin: 8px 0 0; color: var(--ink); }
+  .moments-credit.end { text-align: center; margin: 0 0 44px; }
