@@ -53,6 +53,10 @@
       // Until the page settles, stay on the section when content above it changes height.
       // The visitor's first touch, scroll or key press ends this.
       if ('ResizeObserver' in window) new ResizeObserver(jump).observe(document.body);
+      // The browser's own smooth jump can also end in the wrong place, so check a few times a second
+      // (until 4 s after load, or 12 s at most on a slow connection).
+      var check = setInterval(function () { if (done) clearInterval(check); else jump(); }, 250);
+      setTimeout(stop, 12000);
       ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) {
         window.addEventListener(e, stop, { passive: true, once: true });
       });

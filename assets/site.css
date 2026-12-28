@@ -795,3 +795,15 @@
   }
   .lastcall .lc-copy { max-width: 740px; margin: 0 auto; line-height: 1.5; }
   .lastcall .lc-final { font-weight: 800; margin-top: 6px; }
+
+  /* Pictures page placeholder */
+  .pics-soon { text-align: center; max-width: 640px; margin: 8px auto 56px; padding: 36px 24px; background: var(--card); border: 2px dashed var(--saffron); border-radius: 18px; }
+  .pics-soon .ps-icon { font-size: 46px; line-height: 1; margin: 0 0 10px; }
+  .pics-soon h2 { margin: 0 0 8px; }
+  .pics-soon p { font-size: 18px; margin: 0 0 18px; }
+  /* Four tabs: on phones the Train FREE pill gets its own row */
+  @media (max-width: 560px) {
+    .tabs .wrap { flex-wrap: wrap; overflow: visible; }
+    .tabs a.tab-train { flex-basis: 100%; margin: 2px 0 6px; }
+  }
+  #memories { scroll-margin-top: 76px; }
