@@ -6,8 +6,8 @@
   if (!links.length) return;
 
   var T = {
-    en: { close: 'Close', prev: 'Previous', next: 'Next', cta: 'Build my free plan →' },
-    ne: { close: 'बन्द गर्नुहोस्', prev: 'अघिल्लो', next: 'अर्को', cta: 'निःशुल्क योजना बनाउनुहोस् →' }
+    en: { close: 'Close', prev: 'Previous', next: 'Next', cta: 'Build my free plan →', zoom: '🔍 Tap the picture to zoom in' },
+    ne: { close: 'बन्द गर्नुहोस्', prev: 'अघिल्लो', next: 'अर्को', cta: 'निःशुल्क योजना बनाउनुहोस् →', zoom: '🔍 ठूलो पार्न तस्बिरमा थिच्नुहोस्' }
   };
   function t(key) { return (T[document.documentElement.lang] || T.en)[key]; }
 
@@ -20,19 +20,39 @@
     '<button type="button" class="lb-close">✕</button>' +
     '<button type="button" class="lb-prev">‹</button>' +
     '<figure class="lb-fig"><div class="lb-frame"><img class="lb-img" alt="">' +
-    '<a class="lb-cta" target="_blank" rel="noopener" hidden></a></div><figcaption class="lb-count"></figcaption></figure>' +
+    '<a class="lb-cta" target="_blank" rel="noopener" hidden></a></div><figcaption class="lb-count"></figcaption><p class="lb-zoomhint" hidden></p></figure>' +
     '<button type="button" class="lb-next">›</button>';
   document.body.appendChild(box);
 
   var img = box.querySelector('.lb-img'), count = box.querySelector('.lb-count'), cta = box.querySelector('.lb-cta');
   var btnClose = box.querySelector('.lb-close'), btnPrev = box.querySelector('.lb-prev'), btnNext = box.querySelector('.lb-next');
+  var fig = box.querySelector('.lb-fig'), hint = box.querySelector('.lb-zoomhint');
   var group = [], index = 0, opener = null;
+
+  // Zoom (links with data-zoom): tap the picture to see it full size and drag around it; tap again to fit.
+  function zoomed() { return box.classList.contains('lb-zoomed'); }
+  function setZoom(on, fx, fy) {
+    box.classList.toggle('lb-zoomed', on);
+    if (!on) return;
+    fig.scrollLeft = fx * img.offsetWidth - fig.clientWidth / 2;
+    fig.scrollTop = fy * img.offsetHeight - fig.clientHeight / 2;
+  }
+  img.addEventListener('click', function (e) {
+    if (!box.classList.contains('lb-canzoom')) return;
+    var r = img.getBoundingClientRect();
+    setZoom(!zoomed(), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
 
   function show(i) {
     index = (i + group.length) % group.length;
     var a = group[index], thumb = a.querySelector('img');
     img.src = a.getAttribute('href');
     img.alt = thumb ? thumb.alt : '';
+    setZoom(false);
+    var canZoom = a.hasAttribute('data-zoom');
+    box.classList.toggle('lb-canzoom', canZoom);
+    hint.hidden = !canZoom;
+    hint.textContent = t('zoom');
     count.textContent = (index + 1) + ' / ' + group.length;
     // Optional call-to-action button drawn on the slide (links with data-cta-href).
     var href = a.getAttribute('data-cta-href');
@@ -71,6 +91,7 @@
   }
 
   function close() {
+    setZoom(false);
     box.hidden = true;
     img.removeAttribute('src');
     document.documentElement.classList.remove('lb-open');
@@ -92,7 +113,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (box.hidden) return;
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') { if (zoomed()) setZoom(false); else close(); }
+    else if (zoomed()) return; // arrow keys scroll the zoomed picture
     else if (e.key === 'ArrowLeft') show(index - 1);
     else if (e.key === 'ArrowRight') show(index + 1);
     else if (e.key === 'Tab') { // keep focus inside the lightbox
@@ -108,6 +130,7 @@
   box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   box.addEventListener('touchend', function (e) {
     if (x0 === null) return;
+    if (zoomed()) { x0 = y0 = null; return; }
     var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
     x0 = y0 = null;
