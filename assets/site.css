@@ -904,3 +904,6 @@
   .bib-samples img { display: block; width: 100%; height: auto; border: 1px solid #d9d3c3; border-radius: 6px; }
   .bib-samples figcaption { font-size: 16px; font-weight: 800; color: #1f2a6b; margin-top: 3px; }
   .lastcall .bib .bib-samples p { grid-column: 1 / -1; order: -1; font-size: 15px; font-weight: 700; color: #5a5f6e; }
+  .rt-sos { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(160,12,34,.3); font-weight: 800; }
+  .rt-sos > span:not([data-only]) { display: inline-block; margin: 0 7px; }
+  .rt-sos a { color: #a00c22; white-space: nowrap; }
