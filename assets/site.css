@@ -960,3 +960,6 @@
   .press li a { width: 250px; }
   .press li img { display: block; height: 50px; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto 10px; }
   @media (max-width: 700px) { .press ul { align-items: center; } }
+  /* Registration is over: its buttons and blocks are gone from the home page */
+  .lc-medal .medal-card { margin-top: 14px; }
+  .qr-grid:has(.qr-card:only-child) { grid-template-columns: minmax(0, 460px); justify-content: center; }
