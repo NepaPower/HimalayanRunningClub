@@ -907,3 +907,52 @@
   .rt-sos { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(160,12,34,.3); font-weight: 800; }
   .rt-sos > span:not([data-only]) { display: inline-block; margin: 0 7px; }
   .rt-sos a { color: #a00c22; white-space: nowrap; }
+
+  /* Race-day note, top of the red panel */
+  .raceday { max-width: 900px; margin: 0 auto 26px; scroll-margin-top: 80px; }
+  .lastcall .raceday h2 { font-size: 46px; color: #ffe08a; margin: 0 0 6px; }
+  .lastcall .rd-lead { font-size: 21px; font-weight: 600; line-height: 1.5; }
+  .rd-safe { background: #ffe08a; color: #3a1016; border-radius: 16px; padding: 18px 24px; margin: 18px 0 14px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .rd-safe h3 { margin: 0 0 2px; font-size: 30px; line-height: 1.25; color: #a00c22; }
+  .lastcall .rd-safe p { color: #3a1016; font-size: 19px; font-weight: 700; }
+  .rd-safe ul { text-align: left; margin: 12px 0 0; padding-left: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 34px; font-size: 18px; line-height: 1.45; }
+  .lastcall .rd-safe .rt-sos { font-weight: 800; margin-top: 14px; padding-top: 10px; }
+  .lastcall .rd-end { font-size: 22px; font-weight: 800; color: #ffe08a; }
+  /* Thank you to the media */
+  .press { padding: 34px 0; text-align: center; }
+  .press h2 { margin: 0 0 6px; }
+  .press p { font-size: 18px; margin: 0 auto 18px; max-width: 720px; }
+  .press ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .press li a { display: block; min-width: 220px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; text-decoration: none; color: var(--indigo); }
+  .press li a:hover { box-shadow: 0 6px 18px rgba(0,0,0,.14); }
+  .press li b { display: block; font-size: 21px; }
+  .press li a > span { font-size: 16px; font-weight: 700; color: #b3261e; }
+  @media (max-width: 700px) {
+    .lastcall .raceday h2 { font-size: 31px; }
+    .lastcall .rd-lead { font-size: 17px; }
+    .rd-safe { padding: 14px 16px; }
+    .rd-safe h3 { font-size: 23px; }
+    .lastcall .rd-safe p { font-size: 16px; }
+    .rd-safe ul { grid-template-columns: 1fr; font-size: 16px; }
+    .lastcall .rd-end { font-size: 18px; }
+    .press ul { flex-direction: column; }
+  }
+  .rd-safe li { font-weight: 400; }
+  .rd-safe li b { font-weight: 800; }
+  .press { scroll-margin-top: 70px; }
+
+  /* Top panel in light blue instead of red (dark text on it) */
+  .lastcall { background: #dcebf7; color: #23262f; }
+  .lastcall p { color: #23262f; }
+  .lastcall h2, .lastcall .lc-race, .lastcall .lc-info { color: #1f2a6b; }
+  .lastcall .lc-info { border-bottom-color: rgba(31, 42, 107, .25); }
+  .lastcall .raceday h2, .lastcall .rd-end { color: #c8102e; }
+  .lastcall .lc-routes h2 { color: #1f2a6b; }
+  .rd-safe, .rt-map { box-shadow: 0 4px 14px rgba(31, 42, 107, .16); }
+  .rt-map:hover, .rt-map:focus-visible { border-color: #1f2a6b; }
+  .lastcall .rt summary { color: #1f2a6b; }
+  /* Lighter blue, with a white safety box edged in red */
+  .lastcall { background: #eff6fc; }
+  .rd-safe { background: #fff; color: #23262f; border: 1px solid #cfe0ef; border-top: 6px solid #c8102e; }
+  .lastcall .rd-safe p { color: #23262f; }
+  .lastcall .rd-safe .rt-sos { border-top-color: #cfe0ef; }
