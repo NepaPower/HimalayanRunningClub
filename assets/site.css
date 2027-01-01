@@ -956,3 +956,7 @@
   .rd-safe { background: #fff; color: #23262f; border: 1px solid #cfe0ef; border-top: 6px solid #c8102e; }
   .lastcall .rd-safe p { color: #23262f; }
   .lastcall .rd-safe .rt-sos { border-top-color: #cfe0ef; }
+  /* News logos */
+  .press li a { width: 250px; }
+  .press li img { display: block; height: 50px; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto 10px; }
+  @media (max-width: 700px) { .press ul { align-items: center; } }
